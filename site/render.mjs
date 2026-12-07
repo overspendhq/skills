@@ -68,7 +68,7 @@ ${receipt}
   <div class="layers">
     ${C.how.layers.map((l, i) => `<div><span class="n">${t(l.label)}</span><h3>${t(l.title)}</h3><p>${m(l.text)}</p><pre>${SAMPLES[i] || ''}</pre></div>`).join('\n    ')}
   </div>
-  <p class="join"><i>→</i><span>${m(C.how.finding)}</span></p>
+  ${C.how.finding ? `<p class="join"><i>→</i><span>${m(C.how.finding)}</span></p>` : ''}
 </div></section>
 
 <section id="providers"><div class="wrap">

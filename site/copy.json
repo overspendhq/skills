@@ -54,7 +54,7 @@
       { "label": "LAYER 2", "title": "Config", "text": "Settings determine your ultimate bill." },
       { "label": "LAYER 3", "title": "Code", "text": "Business logic determines how you use your services." }
     ],
-    "finding": "Three layers, three findings: eleven GPU pods where peak use is six, three build slots for a one-minute build, and every production request traced."
+    "finding": ""
   },
 
   "providers": {
