@@ -343,7 +343,7 @@ overspend is a free, open-source agent skill (MIT). It runs inside a coding agen
 
 ## Facts
 
-- Price: free. Licence: MIT. Publisher: Duer Ventures LLC.
+- Price: free. Licence: MIT. Publisher: Duer Ventures LLC.${C.footer.contact_email ? `\n- Contact: ${C.footer.contact_email}` : ''}
 - Supported providers (${COUNT}): ${PROVIDERS.flatMap(([, list]) => list.map(([n]) => n)).join(', ')}.
 - Playbooks hold no prices; the skill reads prices from the user's invoice or the vendor's pricing page on the day.
 - Proactive spend alerts are in development; there is a waitlist on the landing page.

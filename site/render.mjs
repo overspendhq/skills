@@ -128,7 +128,7 @@ ${receipt}
 
 <div class="wrap"><footer>
   <p>${m(C.footer.legal)}</p>
-  <p><a href="${REPO}">${t(C.footer.github)}</a> · <a href="/example">${t(C.footer.example)}</a> · <a href="/logos">${t(C.footer.logos)}</a></p>
+  <p><a href="${REPO}">${t(C.footer.github)}</a> · ${C.footer.contact_email ? `${t(C.footer.contact_label)}: <a href="mailto:${t(C.footer.contact_email)}">${t(C.footer.contact_email)}</a> · ` : ''}<a href="/example">${t(C.footer.example)}</a> · <a href="/logos">${t(C.footer.logos)}</a></p>
 </footer></div>
 ${logoTemplates}
 <script>

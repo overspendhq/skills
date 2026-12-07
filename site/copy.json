@@ -133,6 +133,8 @@
   "footer": {
     "legal": "overspend is MIT licensed. © 2026 Duer Ventures LLC.",
     "github": "GitHub",
+    "contact_label": "Contact",
+    "contact_email": "",
     "example": "Example report",
     "logos": "Logo options"
   }
