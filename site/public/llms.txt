@@ -26,6 +26,7 @@ overspend is a free, open-source agent skill (MIT). It runs inside a coding agen
 ## Facts
 
 - Price: free. Licence: MIT. Publisher: Duer Ventures LLC.
+- Contact: hello@overspend.dev
 - Supported providers (70): Vercel, Fly.io, Cloudflare, Railway, Render, Netlify, Supabase, Neon, PlanetScale, Turso, Convex, MongoDB Atlas, Firebase, Upstash, Pinecone, Algolia, Anthropic, OpenAI, OpenRouter, Gemini, AWS Bedrock, Together, Fireworks, xAI, Replicate, fal, Modal, RunPod, ElevenLabs, GPU marketplaces, Clerk, Auth0, WorkOS, Resend, Loops, Postmark, SendGrid, Customer.io, Twilio, Intercom, PostHog, Mixpanel, Amplitude, Segment, Statsig, LaunchDarkly, Sentry, Datadog, Axiom, Better Stack, Grafana Cloud, Honeycomb, Inngest, Trigger.dev, GitHub Actions, Depot, Browserbase, E2B, Firecrawl, Mux, Cloudinary, UploadThing, Stripe, GitHub Copilot, Claude, ChatGPT, Linear, Figma, Slack, Notion.
 - Playbooks hold no prices; the skill reads prices from the user's invoice or the vendor's pricing page on the day.
 - Proactive spend alerts are in development; there is a waitlist on the landing page.
