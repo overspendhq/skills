@@ -90,8 +90,13 @@ skill reads them from the invoice or the vendor's pricing page on the day.
 
 ## Site
 
-The landing page lives in `site/` and deploys to Vercel. `node site/build.mjs`
-rebuilds it from the provider list.
+The landing page lives in `site/` and deploys to Vercel on every push to `main`.
+
+- **Words:** edit [site/copy.json](site/copy.json). Every string on the page is
+  in that file. `**bold**` works; `{count}` is the provider count.
+- **Providers and logos:** the lists at the top of `site/build.mjs`.
+- **Preview locally:** `node site/build.mjs`, then open
+  `site/public/index.html`.
 
 ## Licence
 
