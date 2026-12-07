@@ -33,8 +33,15 @@ normal in the config, and is one constant in the code.
   config for anything that relies on the thing you want to cut. Some charges are
   load-bearing: a paid preview domain can be the only thing an auth allowlist
   trusts. Those go in "Kept on purpose", with the reason.
-- **Missing access is a finding, not a stop.** If a CLI is not logged in or an
-  API refuses, record what you could not see and carry on with the rest.
+- **No access means no number.** Never put a dollar figure on a vendor whose
+  bill or usage you could not read. Not from typical prices, not from team
+  size, not from what the plan "usually" costs. What you may say without
+  access is set out under "Establish access" below.
+- **Missing access is a finding, not a stop.** Record what you could not see,
+  tell the user the fastest way to open it, and carry on with the rest.
+- **Never ask for a password or for a secret pasted into chat.** Access comes
+  from a CLI login the user runs, a read-only key they put in an environment
+  variable, or a file they export.
 - **Keep secrets and people out of the report.** No tokens, no keys, no personal
   email addresses. Name seats by role or handle only when the user needs to act
   on that seat.
@@ -58,10 +65,43 @@ What is missing, and can you give me a card or expense export for the last three
 months?" A card export is the only reliable way to find subscriptions that have
 no trace in the code, and those are often the easiest cuts.
 
-Write the inventory as a table: vendor, monthly spend, source of that number,
-access you have (bill / config / code).
+Write the inventory as a table: vendor, monthly spend (blank if you have not
+seen a bill), source of that number, and access level (step 2).
 
-### 2. Audit each vendor
+### 2. Establish access
+
+For every vendor in the inventory, work out which of these four levels you
+have. It decides what you are allowed to claim.
+
+| Level | What you can read | What you may report |
+|---|---|---|
+| **Full** | The account, through a logged-in CLI, an API key in the environment, or a connector | Measured findings with dollar savings |
+| **Export** | An invoice or usage export the user gave you, but not the live account | Bill findings with dollar savings. Config questions for the user to check, with no saving attached |
+| **Code only** | The repo shows how the vendor is used; the account is closed to you | What the code does that drives the bill (a sample rate of 1.0, a ten-minute idle hold, a cache that is never read). Saving: `unmeasured`, plus the one number that would size it and where to find it |
+| **None** | A name on a card statement or in a list | A line under "Not seen". Nothing else |
+
+Test access; do not assume it. A CLI can be installed and logged in to the
+wrong account or team, which shows an empty list and reads as "nothing to
+cut". Run one harmless read (`whoami`, list projects) and check the account
+name with the user if it is not obviously theirs.
+
+Then give the user one **access list** and ask once. For each vendor below
+Full, name the single fastest way to open it:
+
+- the login command to run (`vercel login`, `fly auth login`, `gh auth login`)
+- or the read-only key to create and the environment variable to put it in
+- or the exact export to download (the dashboard path to the latest invoice
+  or the usage CSV)
+
+Say which vendors are worth the effort: put the ones with the largest known
+or likely bills first, and say plainly when a vendor is too small to bother
+with. Then proceed with whatever they provide. If they provide nothing, the
+audit still runs at Code only, and the report says so at the top.
+
+Record the level for every vendor in the inventory table and in
+`summary.json`.
+
+### 3. Audit each vendor
 
 Look the vendor up in `playbooks/INDEX.md` and open the file it names. Read
 only the files for vendors in the inventory. If the vendor is not listed, use
@@ -77,7 +117,7 @@ page on a stated date, and checks that have not been run on a real account.
 pricing page first and confirm the billing model still matches before you rely
 on a check.
 
-### 3. Cross-layer pass
+### 4. Cross-layer pass
 
 After the per-vendor pass, do two things that no single vendor's playbook can.
 
@@ -91,13 +131,13 @@ code: idle holds, polling, missing caches, builds that run when nothing
 changed, retries that multiply calls, logging at a paid volume. This pass needs
 the bill and config facts from step 2 to know where to look.
 
-### 4. Write findings
+### 5. Write findings
 
 Use the format in `references/finding-format.md` for every finding. Each one
 carries the saving per month, the evidence, the effort, the risk, the trade-off
 and the exact next step.
 
-### 5. Report
+### 6. Report
 
 Write `overspend/REPORT.md` in the working directory using
 `references/report-template.md`, and `overspend/summary.json` beside it (schema
@@ -106,7 +146,8 @@ open the report with what changed since the last run: new charges, savings that
 landed, findings that are still open.
 
 In chat, give the user the total, the top five findings by saving, and anything
-you could not see. Then stop. Do not start fixing.
+you could not see. The total counts measured and estimated savings only.
+Unmeasured findings are reported as a count beside it, never added in. Then stop. Do not start fixing.
 
 ## Adding a vendor
 

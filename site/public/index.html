@@ -123,7 +123,7 @@ footer p{margin:0;max-width:46em}
 <div class="wrap">
   <header class="top">
     <a href="/" id="logo" aria-label="overspend" style="text-decoration:none"><span class="lg lg-a"><span class="x">over<svg class="pen" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 22 5, 38 15, 58 8 S 88 9, 98 6" /></svg></span>spend</span></a>
-    <nav><a href="#providers">Providers</a><a href="#how">How it works</a><a href="#monitoring">Monitoring</a><a href="https://github.com/hthillman/overspend">GitHub</a><a class="btn" href="#install">Install</a></nav>
+    <nav><a href="#providers">Providers</a><a href="#how">How it works</a><a href="#monitoring">Monitoring</a><a href="https://github.com/overspendhq/skills">GitHub</a><a class="btn" href="#install">Install</a></nav>
   </header>
 
   <main>
@@ -133,7 +133,7 @@ footer p{margin:0;max-width:46em}
       <h1>Stop paying for what you <span class="x">don’t use.<svg class="pen" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 22 5, 38 15, 58 8 S 88 9, 98 6" /></svg></span></h1>
       <p class="lede">overspend audits your engineering spend. It reads the bill, the live config and your code together, then tells you what to cut, what to keep, and what each cut costs you.</p>
       <div class="install" id="install-top">
-        <code><b>$ </b>npx skills add hthillman/overspend</code><button type="button" data-copy="npx skills add hthillman/overspend">Copy</button>
+        <code><b>$ </b>npx skills add overspendhq/skills</code><button type="button" data-copy="npx skills add overspendhq/skills">Copy</button>
       </div>
       <div class="under"><span>Then ask your agent: <b>“audit our costs”</b></span><a href="#monitoring">Get monthly monitoring →</a></div>
     </div>
@@ -249,11 +249,11 @@ const IDLE_MS = <mark>600_000</mark>
   <h2>Three steps. About ten minutes.</h2>
   <p class="sub">Works in Claude Code and any agent that reads skills. You need the repo checked out and the vendor CLIs you already use.</p>
   <ol class="steps">
-    <li><h3>Install the skill</h3><code>npx skills add hthillman/overspend</code><p>Or clone the repo and copy skills/overspend into your skills folder.</p></li>
+    <li><h3>Install the skill</h3><code>npx skills add overspendhq/skills</code><p>Or clone the repo and copy skills/overspend into your skills folder.</p></li>
     <li><h3>Ask for an audit</h3><code>audit our costs</code><p>It lists the vendors it found and asks once for what it cannot see.</p></li>
     <li><h3>Read the report</h3><code>overspend/REPORT.md</code><p>Do now, Decide, Project, Kept on purpose. Ranked by saving.</p></li>
   </ol>
-  <p style="margin-top:30px"><a class="btn" style="background:var(--paper);color:var(--ink);border-color:var(--paper)" href="https://github.com/hthillman/overspend">View on GitHub</a></p>
+  <p style="margin-top:30px"><a class="btn" style="background:var(--paper);color:var(--ink);border-color:var(--paper)" href="https://github.com/overspendhq/skills">View on GitHub</a></p>
 </div></section>
 
 <section id="monitoring"><div class="wrap wait">
@@ -281,7 +281,7 @@ const IDLE_MS = <mark>600_000</mark>
 
 <div class="wrap"><footer>
   <p>overspend is MIT licensed. © 2026 Duer Ventures LLC. Provider names and marks belong to their owners; listing a provider means the skill has a playbook for it, not that the provider endorses it.</p>
-  <p><a href="https://github.com/hthillman/overspend">GitHub</a> · <a href="/logos">Logo options</a></p>
+  <p><a href="https://github.com/overspendhq/skills">GitHub</a> · <a href="/logos">Logo options</a></p>
 </footer></div>
 <template id="logo-a"><span class="lg lg-a"><span class="x">over<svg class="pen" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 22 5, 38 15, 58 8 S 88 9, 98 6" /></svg></span>spend</span></template><template id="logo-b"><span class="lg lg-b"><svg viewBox="0 0 28 34" aria-hidden="true"><path class="paper" d="M2 1h24v27l-4 4-4-4-4 4-4-4-4 4-4-4z"/><path class="ln" d="M7 8h14M7 20h9"/><path class="cut" d="M6 14h16"/></svg>overspend</span></template><template id="logo-c"><span class="lg lg-c"><svg viewBox="0 0 34 34" aria-hidden="true"><path class="coin" d="M17 17 L17 3 A14 14 0 1 0 31 17 Z"/><path class="slice" d="M20 14 L20 1.5 A12.5 12.5 0 0 1 32.5 14 Z"/></svg>verspend</span></template><template id="logo-d"><span class="lg lg-d"><span class="badge" aria-hidden="true"></span>OVERSPEND</span></template>
 <script>

@@ -54,7 +54,7 @@ nobody reads.
 ## Install
 
 ```bash
-npx skills add hthillman/overspend
+npx skills add overspendhq/skills
 ```
 
 Or clone the repo and copy `skills/overspend` into your agent's skills folder
@@ -101,3 +101,10 @@ The landing page lives in `site/` and deploys to Vercel on every push to `main`.
 ## Licence
 
 MIT. © 2026 Duer Ventures LLC.
+
+## Copy editor
+
+`node site/editor.mjs` writes `site/editor/index.html`: a form for every string in
+`copy.json` beside a live preview, using the same template as the build
+(`site/render.mjs`). It is published as a private Claude artifact, not with the
+site. Re-run it after `copy.json` changes so it starts from the live text.

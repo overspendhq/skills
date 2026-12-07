@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overspend copy editor</title>
+<meta name="claude:search" content="Copy editor for the overspend landing page. Edit every headline, paragraph, button and form label in a form on the left and watch a live preview of the page on the right, in desktop or phone width. Drafts save as you type; a Copy JSON button exports the text. A content editor, CMS or text editor for a marketing site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EFE6;--panel:#FBF8F1;--ink:#141412;--mute:#6B675E;--line:rgba(20,20,18,.14);--field:#fff;
+  --pen:#E5371B;--keep:#0E7A4B;--stage:#E4DFD3;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#141412;--panel:#1C1C19;--ink:#F3EFE6;--mute:#A29D91;--line:rgba(243,239,230,.16);--field:#232320;
+  --pen:#FF5A3D;--keep:#3CC489;--stage:#0B0B0A;color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --bg:#141412;--panel:#1C1C19;--ink:#F3EFE6;--mute:#A29D91;--line:rgba(243,239,230,.16);--field:#232320;
+  --pen:#FF5A3D;--keep:#3CC489;--stage:#0B0B0A;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Instrument Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.bar h1{font:700 18px/1 "Bricolage Grotesque",sans-serif;margin:0;letter-spacing:-.01em}
+.bar h1 s{text-decoration-color:var(--pen);text-decoration-thickness:2px}
+.status{font:12px/1.3 "JetBrains Mono",monospace;color:var(--mute);margin-right:auto;min-width:0}
+.status .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mute);margin-right:6px;vertical-align:1px}
+.status.ok .dot{background:var(--keep)}.status.warn .dot{background:var(--pen)}
+.btn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:7px 12px;font-weight:500;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:7px 11px;font-size:13px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr)}
+.form{overflow:auto;padding:0 16px 80px;border-right:1px solid var(--line);min-width:0}
+.how{font-size:13px;color:var(--mute);padding:14px 0 4px;margin:0}
+.how code{font:12px "JetBrains Mono",monospace;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--ink)}
+.jump{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
+.jump a{flex:none;font-size:12px;font-weight:500;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.jump a:hover{color:var(--ink);border-color:var(--ink)}
+.jump a.chg{color:var(--pen);border-color:var(--pen)}
+.sec{padding:22px 0 6px;scroll-margin-top:52px}
+.sec>h2{font:700 20px/1.1 "Bricolage Grotesque",sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+.grp{border-left:2px solid var(--line);padding-left:12px;margin:14px 0}
+.grp>h3{font:500 11px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 8px}
+.f{margin:0 0 10px;position:relative}
+.f label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:3px}
+.f textarea{display:block;width:100%;resize:none;overflow:hidden;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-height:36px}
+.f textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.f.chg textarea{border-color:var(--pen);box-shadow:inset 3px 0 0 var(--pen)}
+.f .undo{display:none;position:absolute;right:0;top:-2px;border:0;background:none;font-size:12px;color:var(--pen);padding:0;text-decoration:underline}
+.f.chg .undo{display:block}
+.f.chk{display:flex;align-items:center;gap:8px}
+.f.chk label{margin:0}
+.f.chk input{width:16px;height:16px;accent-color:var(--ink)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:8px}
+.pair .f label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stagewrap{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--stage)}
+.stage{flex:1;min-height:0;position:relative;overflow:hidden}
+.stage iframe{position:absolute;top:0;left:0;border:0;background:#F3EFE6;transform-origin:0 0}
+.note{font-size:13px;color:var(--mute);padding:9px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.note b{color:var(--ink)}
+.tabs{display:none}
+@media (max-width:860px){
+  .main{grid-template-columns:minmax(0,1fr)}
+  .tabs{display:inline-flex}
+  body[data-tab=edit] .stagewrap{display:none}
+  body[data-tab=preview] .form{display:none}
+  .form{border-right:0}
+}
+</style>
+</head>
+<body data-tab="edit">
+<div class="bar">
+  <h1>over<s>spend</s> copy</h1>
+  <div class="status" id="status" role="status" aria-live="polite"><span class="dot"></span><span id="status-t">Loading saved draft…</span></div>
+  <div class="seg tabs" role="group" aria-label="View"><button type="button" data-tab="edit" aria-pressed="true">Edit</button><button type="button" data-tab="preview" aria-pressed="false">Preview</button></div>
+  <div class="seg" role="group" aria-label="Preview width"><button type="button" data-w="1280" aria-pressed="true">Desktop</button><button type="button" data-w="390" aria-pressed="false">Phone</button></div>
+  <button class="btn" type="button" id="reset" disabled>Reset to live</button>
+  <button class="btn primary" type="button" id="copy">Copy JSON</button>
+</div>
+<div class="main">
+  <div class="form" id="form">
+    <p class="how"><code>**bold**</code> makes bold. <code>~~words~~</code> draws the red strike (headline only). <code>{count}</code> is the number of providers, <code>{install}</code> the install command.</p>
+    <nav class="jump" id="jump" aria-label="Sections"></nav>
+  </div>
+  <div class="stagewrap">
+    <div class="stage" id="stage"><iframe id="pv" title="Live preview of the landing page"></iframe></div>
+    <div class="note" id="note">This is a draft. To put it on the site, tell Claude <b>“publish the overspend copy”</b>, or use Copy JSON and paste it over <b>site/copy.json</b> on GitHub.</div>
+  </div>
+</div>
+<script>
+const LIVE = /*__LIVE__*/null;
+const X = /*__X__*/null;
+const renderIndex = /*__RENDER__*/null;
+
+const TITLES = {meta:'Browser tab and search',nav:'Navigation',hero:'Hero',receipt:'Receipt',how:'How it works',providers:'Providers',findings:'Findings',install:'Install',monitoring:'Monitoring',footer:'Footer'};
+const ANCHOR = {nav:'header.top',hero:'.hero',receipt:'.receipt',how:'#how',providers:'#providers',findings:'.two',install:'#install',monitoring:'#monitoring',footer:'footer'};
+const SINGULAR = {rows:'Row',layers:'Layer',rules:'Rule',steps:'Step',points:'Point',spend_options:'Option'};
+const LS_KEY = 'overspend-copy-draft';
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const get = (o, p) => p.reduce((a, k) => a[k], o);
+const set = (o, p, v) => { get(o, p.slice(0, -1))[p[p.length - 1]] = v; };
+const human = (k) => { const s = String(k).replace(/_/g, ' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+
+let cur = clone(LIVE);
+const fields = []; // {path, el, wrap, sec}
+let touched = false;
+
+// Copy saved earlier onto today's structure: only values whose path and type still exist.
+function overlay(base, saved) {
+  if (Array.isArray(base)) { if (Array.isArray(saved)) base.forEach((v, i) => { if (i < saved.length) base[i] = overlay(v, saved[i]); }); return base; }
+  if (base && typeof base === 'object') { if (saved && typeof saved === 'object' && !Array.isArray(saved)) Object.keys(base).forEach((k) => { if (k[0] !== '_' && k in saved) base[k] = overlay(base[k], saved[k]); }); return base; }
+  return typeof saved === typeof base ? saved : base;
+}
+
+// ---------- form ----------
+const form = document.getElementById('form');
+const jump = document.getElementById('jump');
+function grow(ta) { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; }
+
+function field(path, label, sec, parent) {
+  const v = get(cur, path), id = 'f-' + path.join('-');
+  const wrap = document.createElement('div');
+  const lab = document.createElement('label'); lab.htmlFor = id; lab.textContent = label;
+  let el;
+  if (typeof v === 'boolean') {
+    wrap.className = 'f chk';
+    el = document.createElement('input'); el.type = 'checkbox'; el.id = id; el.checked = v;
+    el.addEventListener('change', () => change(path, el.checked));
+    wrap.append(el, lab);
+  } else {
+    wrap.className = 'f';
+    el = document.createElement('textarea'); el.id = id; el.rows = 1; el.value = v; el.spellcheck = true;
+    el.addEventListener('input', () => { grow(el); change(path, el.value); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+    const undo = document.createElement('button'); undo.type = 'button'; undo.className = 'undo'; undo.textContent = 'undo';
+    undo.setAttribute('aria-label', 'Undo change to ' + label);
+    undo.addEventListener('click', () => { el.value = get(LIVE, path); grow(el); change(path, el.value); });
+    wrap.append(lab, el, undo);
+  }
+  el.addEventListener('focus', () => reveal(sec));
+  parent.append(wrap);
+  fields.push({ path, el, wrap, sec });
+}
+
+function walk(node, path, sec, parent, labelFor) {
+  const keys = Array.isArray(node) ? node.map((_, i) => i) : Object.keys(node).filter((k) => k[0] !== '_');
+  keys.forEach((k) => {
+    const v = node[k], p = path.concat(k), label = labelFor ? labelFor(k) : human(k);
+    if (v === null || typeof v !== 'object') { if (typeof v === 'string' || typeof v === 'boolean') field(p, label, sec, parent); return; }
+    if (Array.isArray(v) && v.every((x) => typeof x === 'string') && Array.isArray(node)) {
+      const row = document.createElement('div'); row.className = 'pair'; parent.append(row);
+      v.forEach((_, i) => field(p.concat(i), label + (i ? ' text' : ' label'), sec, row));
+      return;
+    }
+    const g = document.createElement('div'); g.className = 'grp';
+    const h = document.createElement('h3'); h.textContent = label; g.append(h); parent.append(g);
+    const one = SINGULAR[k] || 'Item';
+    walk(v, p, sec, g, Array.isArray(v) ? (i) => one + ' ' + (i + 1) : null);
+  });
+}
+
+Object.keys(LIVE).filter((k) => k[0] !== '_').forEach((k) => {
+  const s = document.createElement('section'); s.className = 'sec'; s.id = 'sec-' + k;
+  const h = document.createElement('h2'); h.textContent = TITLES[k] || human(k); s.append(h);
+  form.append(s);
+  const a = document.createElement('a'); a.href = '#sec-' + k; a.textContent = TITLES[k] || human(k); a.dataset.sec = k;
+  a.addEventListener('click', (e) => { e.preventDefault(); s.scrollIntoView({ block: 'start' }); reveal(k); });
+  jump.append(a);
+  walk(LIVE[k], [k], k, s, null);
+});
+
+function syncForm() {
+  fields.forEach((f) => { const v = get(cur, f.path); if (f.el.type === 'checkbox') f.el.checked = v; else { f.el.value = v; grow(f.el); } });
+}
+
+// ---------- preview ----------
+const pv = document.getElementById('pv'), stage = document.getElementById('stage');
+let pvW = 1280, pvReady = false, lastSec = null;
+function renderDoc() { return new DOMParser().parseFromString(renderIndex(cur, X), 'text/html'); }
+function paint() {
+  let d; try { d = renderDoc(); } catch (e) { return; }
+  d.querySelectorAll('script').forEach((s) => s.remove());
+  const doc = pv.contentDocument; if (!doc) return;
+  if (!pvReady) {
+    doc.open(); doc.write('<!doctype html><html lang="en"><head>' + d.head.innerHTML + '</head><body></body></html>'); doc.close();
+    pvReady = true;
+  }
+  doc.body.innerHTML = d.body.innerHTML;
+}
+function fit() {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  const s = Math.min(1, w / pvW);
+  pv.style.width = pvW + 'px'; pv.style.height = (h / s) + 'px';
+  pv.style.transform = 'scale(' + s + ')'; pv.style.left = Math.max(0, (w - pvW * s) / 2) + 'px';
+}
+function reveal(sec) {
+  if (sec === lastSec) return; lastSec = sec;
+  const doc = pv.contentDocument, sel = ANCHOR[sec]; if (!doc || !sel) return;
+  const el = doc.querySelector(sel), sc = doc.scrollingElement; if (!el || !sc) return;
+  sc.scrollTop = Math.max(0, el.getBoundingClientRect().top + sc.scrollTop - 24);
+}
+new ResizeObserver(fit).observe(stage);
+document.querySelectorAll('[data-w]').forEach((b) => b.addEventListener('click', () => {
+  pvW = +b.dataset.w; document.querySelectorAll('[data-w]').forEach((o) => o.setAttribute('aria-pressed', String(o === b))); fit();
+}));
+document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+  document.body.dataset.tab = b.dataset.tab;
+  document.querySelectorAll('.tabs [data-tab]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  fit(); fields.forEach((f) => { if (f.el.type !== 'checkbox') grow(f.el); });
+}));
+
+// ---------- state, status, saving ----------
+const statusEl = document.getElementById('status'), statusT = document.getElementById('status-t');
+const resetBtn = document.getElementById('reset');
+let store = 'loading'; // loading | db | local | none
+let saveState = '';    // '', saving, saved, failed
+let db = null, timer = null, writing = false, again = false;
+
+function countChanges() {
+  let n = 0; const secs = {};
+  fields.forEach((f) => { const c = get(cur, f.path) !== get(LIVE, f.path); f.wrap.classList.toggle('chg', c); if (c) { n++; secs[f.sec] = 1; } });
+  jump.querySelectorAll('a').forEach((a) => a.classList.toggle('chg', !!secs[a.dataset.sec]));
+  return n;
+}
+function showStatus() {
+  const n = countChanges(); resetBtn.disabled = n === 0;
+  const where = store === 'loading' ? 'loading saved draft…'
+    : saveState === 'saving' ? 'saving…'
+    : saveState === 'failed' ? 'could not save, use Copy JSON'
+    : store === 'db' ? (saveState === 'saved' || n ? 'draft saved' : '')
+    : store === 'local' ? 'kept in this browser only'
+    : 'not saved anywhere, use Copy JSON';
+  statusT.textContent = (n ? n + (n === 1 ? ' change' : ' changes') + ' from the live site' : 'Same as the live site') + (where ? ' · ' + where : '');
+  statusEl.className = 'status ' + (saveState === 'failed' || store === 'none' ? 'warn' : n ? 'ok' : '');
+}
+function change(path, v) { touched = true; set(cur, path, v); paint(); queueSave(); showStatus(); }
+function queueSave() { clearTimeout(timer); timer = setTimeout(save, 1200); if (store === 'db') saveState = 'saving'; }
+async function save() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(cur)); } catch (e) {}
+  if (store !== 'db') { showStatus(); return; }
+  if (writing) { again = true; return; }
+  writing = true;
+  try { await db.doc('copy/landing').set({ copy: clone(cur), savedAt: new Date().toISOString() }); saveState = 'saved'; }
+  catch (e) { saveState = 'failed'; }
+  writing = false;
+  if (again) { again = false; save(); } else showStatus();
+}
+function adopt(saved) { if (touched || !saved) return; cur = overlay(clone(LIVE), saved); syncForm(); paint(); }
+
+resetBtn.addEventListener('click', () => {
+  if (resetBtn.dataset.sure !== '1') { resetBtn.dataset.sure = '1'; resetBtn.textContent = 'Discard all changes?'; setTimeout(() => { resetBtn.dataset.sure = ''; resetBtn.textContent = 'Reset to live'; }, 3000); return; }
+  resetBtn.dataset.sure = ''; resetBtn.textContent = 'Reset to live';
+  touched = true; cur = clone(LIVE); syncForm(); paint(); queueSave(); showStatus();
+});
+const copyBtn = document.getElementById('copy');
+copyBtn.addEventListener('click', () => {
+  const text = JSON.stringify(cur, null, 2) + '\n';
+  const done = (t) => { copyBtn.textContent = t; setTimeout(() => { copyBtn.textContent = 'Copy JSON'; }, 1600); };
+  try { navigator.clipboard.writeText(text).then(() => done('Copied'), () => done('Copy blocked')); } catch (e) { done('Copy blocked'); }
+});
+
+// ---------- start ----------
+paint(); fit(); fields.forEach((f) => { if (f.el.type !== 'checkbox') grow(f.el); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fields.forEach((f) => { if (f.el.type !== 'checkbox') grow(f.el); }));
+showStatus();
+
+function fallBack() {
+  if (store !== 'loading') return;
+  let ok = false;
+  try { const s = localStorage.getItem(LS_KEY); ok = true; if (s) adopt(JSON.parse(s)); } catch (e) {}
+  store = ok ? 'local' : 'none'; showStatus();
+}
+const giveUp = setTimeout(fallBack, 10000);
+(async () => {
+  let d = null;
+  try { d = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) {}
+  if (!d) { clearTimeout(giveUp); fallBack(); return; }
+  try {
+    const snap = await d.doc('copy/landing').get();
+    clearTimeout(giveUp);
+    const late = store !== 'loading';
+    db = d; store = 'db';
+    if (snap.exists && !late) { const body = snap.data(); adopt(body && body.copy); }
+    if (touched) queueSave();
+  } catch (e) { clearTimeout(giveUp); fallBack(); }
+  showStatus();
+})();
+</script>
+</body>
+</html>
