@@ -160,14 +160,14 @@ footer p{margin:0;max-width:46em}
   <div class="layers">
     <div><span class="n">LAYER 1</span><h3>Compute</h3><p>Charges per vendor, per line.</p><pre>GPU compute      <mark>$4,320</mark>
 11 pods × 720 h</pre></div>
-    <div><span class="n">LAYER 2</span><h3>Config</h3><p>Settings determine your ultimate bill.</p><pre>fleet_size: 11
-autoscale:  <mark>off</mark>
-min_pods:   <mark>11</mark></pre></div>
-    <div><span class="n">LAYER 3</span><h3>Code</h3><p>Business logic determines how you use your services.</p><pre>// worker.ts:41
-const IDLE_MS = <mark>600_000</mark>
-// job takes ~4 s</pre></div>
+    <div><span class="n">LAYER 2</span><h3>Config</h3><p>Settings determine your ultimate bill.</p><pre># hosting · build settings
+concurrent_builds: <mark>3</mark>
+avg_build:  0.9 min</pre></div>
+    <div><span class="n">LAYER 3</span><h3>Code</h3><p>Business logic determines how you use your services.</p><pre>// instrument.ts:8
+tracesSampleRate: <mark>1.0</mark>
+// every request traced</pre></div>
   </div>
-  <p class="join"><i>→</i><span>Finding: a worker holds a GPU for ten minutes after a four-second job. One constant, most of the fleet.</span></p>
+  <p class="join"><i>→</i><span>Three layers, three findings: eleven GPU pods where peak use is six, three build slots for a one-minute build, and every production request traced.</span></p>
 </div></section>
 
 <section id="providers"><div class="wrap">

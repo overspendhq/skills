@@ -31,8 +31,8 @@ ${FONTS}
 // The code samples in "How it works" are part of the design, not copy.
 const SAMPLES = [
   `GPU compute      <mark>$4,320</mark>\n11 pods × 720 h`,
-  `fleet_size: 11\nautoscale:  <mark>off</mark>\nmin_pods:   <mark>11</mark>`,
-  `// worker.ts:41\nconst IDLE_MS = <mark>600_000</mark>\n// job takes ~4 s`,
+  `# hosting · build settings\nconcurrent_builds: <mark>3</mark>\navg_build:  0.9 min`,
+  `// instrument.ts:8\ntracesSampleRate: <mark>1.0</mark>\n// every request traced`,
 ];
 const card = (f, cls) => `<div class="finding${cls}"><span class="tag">${t(f.tag)}</span><h3>${t(f.title)}</h3>
       <dl>${f.rows.map(([k, v]) => `<dt>${t(k)}</dt><dd>${m(v)}</dd>`).join('\n      ')}</dl></div>`;
