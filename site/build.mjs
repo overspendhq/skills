@@ -120,6 +120,7 @@ header.top nav a{text-decoration:none;color:var(--muted)}header.top nav a:hover{
 .btn.ghost{background:transparent;color:var(--ink)}.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
 header.top nav a.btn{color:var(--paper)}
 .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:44px 0 84px}
+.hero>*,.wait>*,.two>*,.wall>*,.layers>*,.steps>*{min-width:0}
 .kicker{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:.7em;align-items:center}
 section .kicker{margin-bottom:16px}
 .kicker i{width:8px;height:8px;border-radius:50%;background:var(--pen);display:inline-block}
@@ -203,7 +204,7 @@ form.wl .msg{min-height:1.4em;margin:12px 0 0;font-size:15px}form.wl .msg.ok{col
 form.wl small{display:block;margin-top:10px;color:var(--muted);font-size:13.5px}
 footer{border-top:1px solid var(--line);padding:34px 0 60px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer p{margin:0;max-width:46em}
-@media (max-width:900px){.hero,.wait,.two{grid-template-columns:1fr}.receipt{justify-self:center;transform:rotate(.8deg)}.layers,.steps{grid-template-columns:1fr}.layers>div{border-right:0;border-bottom:1.5px solid var(--ink)}.layers>div:last-child{border-bottom:0}.wall{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}header.top nav a:not(.btn){display:none}section{padding:60px 0}.hero{padding-bottom:60px}}
+@media (max-width:900px){.kicker{font-size:11.5px;flex-wrap:wrap}.install code{font-size:14px;padding:16px}.install button{min-width:74px;padding:0 14px}.receipt{font-size:12.5px;padding:22px 18px 32px}.row .stamp{right:46px}.hero,.wait,.two{grid-template-columns:1fr}.receipt{justify-self:center;transform:rotate(.8deg)}.layers,.steps{grid-template-columns:1fr}.layers>div{border-right:0;border-bottom:1.5px solid var(--ink)}.layers>div:last-child{border-bottom:0}.wall{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}header.top nav a:not(.btn){display:none}section{padding:60px 0}.hero{padding-bottom:60px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .x .pen path{stroke-dashoffset:0}}
 `;
 
