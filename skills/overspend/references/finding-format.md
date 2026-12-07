@@ -3,7 +3,9 @@
 Every finding uses these fields, in this order.
 
 ```markdown
-### <Vendor>: <what to change, as an action>
+### <n>. <Vendor>: <what to change, as an action>
+
+**<One plain sentence: what to do and what it saves.>**
 
 - **Saving:** $<n>/month (<measured | estimated | unmeasured>)
 - **Type:** cancel | downgrade | right-size | schedule | move | code change | renegotiate | visibility
@@ -18,6 +20,8 @@ Every finding uses these fields, in this order.
   an engineer who knows the service).
 - **Reversible:** yes | no | within <period>, taken from what the vendor says.
 - **Next step:** the exact dashboard path or command for a human to run.
+- **To size it:** only when the saving is unmeasured: the one number that
+  would size it, and the command, query or page that gives it.
 ```
 
 ## Rules for the fields

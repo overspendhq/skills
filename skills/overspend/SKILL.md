@@ -68,17 +68,42 @@ no trace in the code, and those are often the easiest cuts.
 Write the inventory as a table: vendor, monthly spend (blank if you have not
 seen a bill), source of that number, and access level (step 2).
 
+**One vendor, one row.** Never group vendors into a line such as "Neon,
+Upstash, Clerk, Loops: not read". A grouped row hides the fact that none of
+them was looked at. Every vendor found in the code gets its own row, its own
+access level and its own pass through its playbook in step 3.
+
 ### 2. Establish access
 
-For every vendor in the inventory, work out which of these four levels you
+For every vendor in the inventory, work out which of these five levels you
 have. It decides what you are allowed to claim.
 
 | Level | What you can read | What you may report |
 |---|---|---|
 | **Full** | The account, through a logged-in CLI, an API key in the environment, or a connector | Measured findings with dollar savings |
 | **Export** | An invoice or usage export the user gave you, but not the live account | Bill findings with dollar savings. Config questions for the user to check, with no saving attached |
+| **Derived** | Not the vendor's account, but the team's own record of the unit the vendor bills on: a users table, a send log, an LLM usage table, analytics events | The count, and that count times the price on the vendor's pricing page fetched today, marked `estimated` and labelled "derived, not a bill". Savings sized the same way |
 | **Code only** | The repo shows how the vendor is used; the account is closed to you | What the code does that drives the bill (a sample rate of 1.0, a ten-minute idle hold, a cache that is never read). Saving: `unmeasured`, plus the one number that would size it and where to find it |
-| **None** | A name on a card statement or in a list | A line under "Not seen". Nothing else |
+| **None** | A name on a card statement or in a list | A row under "Open these next" with the step that opens it. Nothing else |
+
+**Try every way in before settling for Code only.** For each vendor, work down
+this list and stop at the first that reads the account. `references/access.md`
+has the specifics per vendor.
+
+1. A CLI that is installed and logged in.
+2. A connected MCP server or connector.
+3. A key that is already on this machine: the shell environment, the repo's
+   local env files (`.env`, `.env.local`), or the names in the deploy
+   platform's secret list. List the vendors you found keys for and ask the
+   user once: "I found keys for A, B and C. May I use them for read-only
+   calls?" On a yes, make `GET` requests to the vendor's own API only. Never
+   print a key, never write with one, never send one anywhere else.
+4. The team's own data (the Derived level above): count the billed unit in
+   their database or analytics.
+5. Code only.
+
+"Code only" in the report means steps 1 to 4 were tried and failed, and the
+report says which were tried.
 
 Test access; do not assume it. A CLI can be installed and logged in to the
 wrong account or team, which shows an empty list and reads as "nothing to
@@ -93,6 +118,13 @@ Full, name the single fastest way to open it:
 - or the exact export to download (the dashboard path to the latest invoice
   or the usage CSV)
 
+Write the access list as a table the user can act on line by line: vendor,
+why it matters (the likely size, or the finding it would size), the exact
+thing to do (a command to paste, a key to create and the variable name to put
+it in, or the click path to the export), and what that opens (which checks
+you could then run). "Check the billing page" is not an instruction. If you
+do not know the exact step, fetch the vendor's docs and find it.
+
 Say which vendors are worth the effort: put the ones with the largest known
 or likely bills first, and say plainly when a vendor is too small to bother
 with. Then proceed with whatever they provide. If they provide nothing, the
@@ -106,6 +138,15 @@ Record the level for every vendor in the inventory table and in
 Look the vendor up in `playbooks/INDEX.md` and open the file it names. Read
 only the files for vendors in the inventory. If the vendor is not listed, use
 `playbooks/_template.md`: it covers the questions that apply to any vendor.
+
+**A closed account does not skip the playbook.** For a vendor at Code only
+or Derived, still open its playbook and run every check that can be answered
+from the repo: how contacts are created, what the sample rate is, which model
+a call uses, whether a cache is read. Then run the overlap check in
+`references/default-stack.md`: two or three vendors doing one job (three
+email senders, two analytics tools) is a finding even with every account
+closed. A vendor row with no finding and no "checked, nothing found" note
+means the vendor was not audited.
 
 Start with the largest bills. Stop going deeper on a vendor when the remaining
 possible saving is small next to the effort; say so in the report.
@@ -139,14 +180,21 @@ and the exact next step.
 
 ### 6. Report
 
-Write `overspend/REPORT.md` in the working directory using
-`references/report-template.md`, and `overspend/summary.json` beside it (schema
-in the same file). If an earlier `summary.json` exists, compare against it and
+Write three files in `overspend/` in the working directory:
+
+- `REPORT.md`, using `references/report-template.md`. It opens with the bottom
+  line, a scoreboard and one ranked table of every action, so a reader gets
+  the whole audit from the first screen. Status is colour-coded with the
+  markers in the template.
+- `REPORT.html`, the same content in `references/report-template.html`. This
+  is the version to send to someone: real colour, summary tiles, findings as
+  cards. Fill the template; do not restyle it.
+- `summary.json` (schema in `report-template.md`). If an earlier `summary.json` exists, compare against it and
 open the report with what changed since the last run: new charges, savings that
 landed, findings that are still open.
 
-In chat, give the user the total, the top five findings by saving, and anything
-you could not see. The total counts measured and estimated savings only.
+In chat, give the user the total, the top five findings by saving, and the
+top three rows of "Open these next" with their exact steps. The total counts measured and estimated savings only.
 Unmeasured findings are reported as a count beside it, never added in. Then stop. Do not start fixing.
 
 ## Adding a vendor

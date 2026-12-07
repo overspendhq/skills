@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- Overspend report template. Keep the <style> block and class names as they
+     are; replace the example content. No scripts, no external requests.
+     Status classes: do (green), decide (amber), project (blue), kept (grey),
+     blind (red). Access classes: full, partial, code, none. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overspend audit: TEAM, DATE</title>
+<style>
+:root{--bg:#F3EFE6;--card:#FBF8F1;--ink:#141412;--mute:#6B675E;--line:rgba(20,20,18,.14);
+  --do:#0E7A4B;--do-bg:#DFF0E6;--decide:#9A6200;--decide-bg:#F8E9C4;--project:#1F5FBF;--project-bg:#DDE8FA;
+  --kept:#5E5A52;--kept-bg:#E7E2D6;--blind:#C42A12;--blind-bg:#FADDD6}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1C1C19;--ink:#F3EFE6;--mute:#A29D91;--line:rgba(243,239,230,.16);
+  --do:#4CCB92;--do-bg:#12301F;--decide:#E8B44A;--decide-bg:#33270B;--project:#7FB0FF;--project-bg:#14233D;
+  --kept:#B4AFA3;--kept-bg:#2A2925;--blind:#FF7A62;--blind-bg:#3A1710}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:30px;line-height:1.15;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:22px;margin:52px 0 6px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px}
+.meta,.lead{color:var(--mute)}
+.lead{margin-bottom:16px;max-width:70ch}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--kept-bg);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0 8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--kept)}
+.tile b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--mute)}
+.tile.do{border-top-color:var(--do)}.tile.decide{border-top-color:var(--decide)}.tile.project{border-top-color:var(--project)}.tile.blind{border-top-color:var(--blind)}
+.bottom{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0}
+.bottom ul{margin:0;padding-left:18px}.bottom li{margin:4px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.do,.pill.full{color:var(--do);background:var(--do-bg)}
+.pill.decide,.pill.partial{color:var(--decide);background:var(--decide-bg)}
+.pill.project{color:var(--project);background:var(--project-bg)}
+.pill.kept,.pill.code{color:var(--kept);background:var(--kept-bg)}
+.pill.blind,.pill.none{color:var(--blind);background:var(--blind-bg)}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--kept);border-radius:10px;padding:16px 20px;margin:12px 0}
+.card.do{border-left-color:var(--do)}.card.decide{border-left-color:var(--decide)}.card.project{border-left-color:var(--project)}.card.blind{border-left-color:var(--blind)}
+.card .head{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.card .save{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card.do .save{color:var(--do)}.card.decide .save{color:var(--decide)}.card.project .save{color:var(--project)}
+.card .sum{font-weight:600;margin:2px 0 10px}
+dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:5px 14px;margin:0;font-size:14.5px}
+dt{color:var(--mute)}dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+@media print{body{background:#fff}.card,.tile,.scroll,.bottom{break-inside:avoid}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>Overspend audit: TEAM</h1>
+<p class="meta">DATE · usage window START to END</p>
+
+<div class="tiles">
+  <div class="tile"><b>$311</b><span>spend seen / month, 3 vendors</span></div>
+  <div class="tile do"><b>$10</b><span>Do now · 2 actions</span></div>
+  <div class="tile decide"><b>$35</b><span>Decide · 4 actions</span></div>
+  <div class="tile project"><b>not sized</b><span>Project · 5 actions</span></div>
+  <div class="tile blind"><b>14</b><span>vendors not read</span></div>
+</div>
+
+<div class="bottom"><ul>
+  <li><b>Spend seen:</b> $311/month across 3 vendors, most of it fixed hosting fees.</li>
+  <li><b>Found:</b> $45/month to save ($19 measured, $26 estimated), plus 8 findings not yet sized.</li>
+  <li><b>Biggest blind spot:</b> the GPU fleet. One read-only key opens it.</li>
+</ul></div>
+
+<h2>Every action, ranked</h2>
+<p class="lead">ONE SENTENCE: how many actions, what the top three add up to.</p>
+<div class="scroll"><table>
+  <tr><th>#</th><th>Status</th><th>Action</th><th>Saving / month</th><th>Effort</th><th>Next step</th></tr>
+  <tr><td>1</td><td><span class="pill decide">Decide</span></td><td>GitHub Actions: drop the backup cron</td><td class="n">$17 estimated</td><td>minutes</td><td>Remove the <code>schedule:</code> block in <code>cron-tick.yml</code></td></tr>
+  <tr><td>2</td><td><span class="pill do">Do now</span></td><td>Hosting: turn off Speed Insights</td><td class="n">$10 measured</td><td>minutes</td><td>Project → Speed Insights → Disable</td></tr>
+  <tr><td>3</td><td><span class="pill project">Project</span></td><td>GPU fleet: size the floor to demand</td><td class="n">not sized</td><td>days</td><td>Needs the pod count and hourly price</td></tr>
+</table></div>
+
+<h2>Open these next</h2>
+<p class="lead">ONE SENTENCE: which one or two are worth doing and why.</p>
+<div class="scroll"><table>
+  <tr><th>Vendor</th><th>Why it matters</th><th>Do this</th><th>Then I can check</th></tr>
+  <tr><td><span class="pill blind">Not read</span> GPU rental</td><td>Almost certainly the largest bill</td><td>Create a read-only API key on the fleet account and put it in <code>VAST_API_KEY</code></td><td>Pod count, hourly price, idle hours; sizes findings 3, 6 and 7</td></tr>
+  <tr><td><span class="pill code">Code only</span> Email platform</td><td>Billed per subscribed contact; sign-up adds every account</td><td>Settings → Billing: send me the plan and the subscribed-contact count</td><td>Contacts that never opened anything</td></tr>
+</table></div>
+<p class="meta" style="margin-top:10px">Too small to bother with for now: NAMES.</p>
+
+<h2>Where the money goes</h2>
+<p class="lead">ONE SENTENCE: the top vendor's share and how much is fixed fees.</p>
+<div class="scroll"><table>
+  <tr><th>Vendor</th><th>Monthly</th><th>Share</th><th>Source</th><th>Access</th><th>Findings</th></tr>
+  <tr><td>Hosting</td><td class="n">$243</td><td class="n">78%</td><td><code>vercel usage</code></td><td><span class="pill full">Full</span></td><td>#2, #5</td></tr>
+  <tr><td>Machines</td><td class="n">not read</td><td class="n">n/a</td><td>config via CLI</td><td><span class="pill partial">Config only</span></td><td>#9</td></tr>
+  <tr><td>Email platform</td><td class="n">~$49 derived</td><td class="n">n/a</td><td>users table × pricing page</td><td><span class="pill code">Derived</span></td><td>#8</td></tr>
+  <tr><td>GPU rental</td><td class="n">not read</td><td class="n">n/a</td><td>n/a</td><td><span class="pill none">Not seen</span></td><td>#3, #6, #7</td></tr>
+</table></div>
+
+<h2>Do now</h2>
+<p class="lead">ONE SENTENCE: count and total.</p>
+<div class="card do">
+  <div class="head"><h3>2. Hosting: turn off Speed Insights</h3><span class="save">$10 / month · measured</span></div>
+  <p class="sum">Turn it off: nothing reads it.</p>
+  <dl>
+    <dt>Evidence</dt><dd>The $10 line, with 0 events this cycle. No repo imports the package.</dd>
+    <dt>Trade-off</dt><dd>None found. Web vitals already go to analytics.</dd>
+    <dt>Effort</dt><dd>Minutes, a team owner. Reversible.</dd>
+    <dt>Next step</dt><dd>Project → Speed Insights → Disable.</dd>
+  </dl>
+</div>
+
+<h2>Decide</h2>
+<p class="lead">ONE SENTENCE: count, total, and the decision that matters most.</p>
+<div class="card decide">
+  <div class="head"><h3>1. GitHub Actions: drop the backup cron</h3><span class="save">$17 / month · estimated</span></div>
+  <p class="sum">A workflow re-runs a job the host's own cron already runs.</p>
+  <dl>
+    <dt>Evidence</dt><dd>968 of 1,000 runs in the month; every minute is past the included quota.</dd>
+    <dt>Trade-off</dt><dd>If the host's cron misses a tick, nothing catches it.</dd>
+    <dt>Next step</dt><dd>Remove the <code>schedule:</code> block, or make it hourly.</dd>
+  </dl>
+</div>
+
+<h2>Project</h2>
+<p class="lead">ONE SENTENCE.</p>
+<div class="card project">
+  <div class="head"><h3>3. GPU fleet: size the floor to demand</h3><span class="save">not sized</span></div>
+  <p class="sum">Peak use is 11 pods, p95 is 3, and the floor never drops.</p>
+  <dl>
+    <dt>Evidence</dt><dd>...</dd>
+    <dt>Trade-off</dt><dd>...</dd>
+    <dt>To size it</dt><dd>The live pod count and each pod's hourly price: <code>vastai show instances</code> on the fleet account.</dd>
+  </dl>
+</div>
+
+<h2>Kept on purpose</h2>
+<p class="lead">ONE SENTENCE: what stays and what it costs.</p>
+<div class="card">
+  <div class="head"><h3>Hosting: preview domain</h3><span class="save">$100 / month · stays</span></div>
+  <dl>
+    <dt>Looks like</dt><dd>A vanity domain.</dd>
+    <dt>Depends on it</dt><dd>An auth allowlist trusts it as team-only.</dd>
+    <dt>To cut safely</dt><dd>Change the allowlist first.</dd>
+  </dl>
+</div>
+
+<h2>Method</h2>
+<p class="lead">Commands and queries run, and which ways in were tried and failed.</p>
+<ul>
+  <li><code>COMMAND</code></li>
+</ul>
+
+</div></body>
+</html>
