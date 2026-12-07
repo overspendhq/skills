@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>overspend: find what your engineering stack is wasting</title><meta name="description" content="An open agent skill that audits your engineering spend across 70 providers. It reads the bill, the live config and your code together, and tells you what to cut and what each cut costs you.">
-<meta property="og:title" content="overspend: find what your engineering stack is wasting"><meta property="og:description" content="An open agent skill that audits your engineering spend across 70 providers. It reads the bill, the live config and your code together, and tells you what to cut and what each cut costs you."><meta property="og:type" content="website">
+<title>overspend: find wasted engineering spend</title><meta name="description" content="An open agent skill that audits your engineering spend across 70 providers. It scans your bill, configurations, and code, and recommends opportunities to save.">
+<meta property="og:title" content="overspend: find wasted engineering spend"><meta property="og:description" content="An open agent skill that audits your engineering spend across 70 providers. It scans your bill, configurations, and code, and recommends opportunities to save."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23141412%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%227.5%22%20fill%3D%22none%22%20stroke%3D%22%23F3EFE6%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M5%2020%20L27%2011%22%20stroke%3D%22%23E5371B%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -116,26 +116,26 @@ form.wl .msg{min-height:1.4em;margin:12px 0 0;font-size:15px}form.wl .msg.ok{col
 form.wl small{display:block;margin-top:10px;color:var(--muted);font-size:13.5px}
 footer{border-top:1px solid var(--line);padding:34px 0 60px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer p{margin:0;max-width:46em}
-@media (max-width:900px){.kicker{font-size:11.5px;flex-wrap:wrap}.install code{font-size:14px;padding:16px}.install button{min-width:74px;padding:0 14px}.receipt{font-size:12.5px;padding:22px 18px 32px}.row .stamp{right:46px}.hero,.wait,.two{grid-template-columns:1fr}.receipt{justify-self:center;transform:rotate(.8deg)}.layers,.steps{grid-template-columns:1fr}.layers>div{border-right:0;border-bottom:1.5px solid var(--ink)}.layers>div:last-child{border-bottom:0}.wall{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}header.top nav a:not(.btn){display:none}section{padding:60px 0}.hero{padding-bottom:60px}}
+@media (max-width:900px){.kicker{font-size:11.5px;flex-wrap:wrap}.install code{font-size:12.5px;padding:16px 12px 16px 14px}.install button{min-width:64px;padding:0 12px}.receipt{font-size:12.5px;padding:22px 18px 32px}.row .stamp{right:46px}.hero,.wait,.two{grid-template-columns:1fr}.receipt{justify-self:center;transform:rotate(.8deg)}.layers,.steps{grid-template-columns:1fr}.layers>div{border-right:0;border-bottom:1.5px solid var(--ink)}.layers>div:last-child{border-bottom:0}.wall{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}header.top nav a:not(.btn){display:none}section{padding:60px 0}.hero{padding-bottom:60px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .x .pen path{stroke-dashoffset:0}}
 </style></head>
 <body>
 <div class="wrap">
   <header class="top">
     <a href="/" id="logo" aria-label="overspend" style="text-decoration:none"><span class="lg lg-a"><span class="x">over<svg class="pen" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 22 5, 38 15, 58 8 S 88 9, 98 6" /></svg></span>spend</span></a>
-    <nav><a href="#providers">Providers</a><a href="#how">How it works</a><a href="#monitoring">Monitoring</a><a href="https://github.com/overspendhq/skills">GitHub</a><a class="btn" href="#install">Install</a></nav>
+    <nav><a href="#providers">Supported Providers</a><a href="#how">How it works</a><a href="#monitoring">Alerts</a><a href="https://github.com/overspendhq/skills">GitHub</a><a class="btn" href="#install">Install</a></nav>
   </header>
 
   <main>
   <div class="hero">
     <div>
       <div class="kicker"><i></i>Open agent skill · MIT · read-only</div>
-      <h1>Stop paying for what you <span class="x">don’t use.<svg class="pen" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 22 5, 38 15, 58 8 S 88 9, 98 6" /></svg></span></h1>
-      <p class="lede">overspend audits your engineering spend. It reads the bill, the live config and your code together, then tells you what to cut, what to keep, and what each cut costs you.</p>
+      <h1>Stop paying for services you <span class="x">don’t need<svg class="pen" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 22 5, 38 15, 58 8 S 88 9, 98 6" /></svg></span></h1>
+      <p class="lede">Overspend audits your engineering spend by looking at configurations, code, and bills. It flags wasted spend and recommends opportunities to save.</p>
       <div class="install" id="install-top">
         <code><b>$ </b>npx skills add overspendhq/skills</code><button type="button" data-copy="npx skills add overspendhq/skills">Copy</button>
       </div>
-      <div class="under"><span>Then ask your agent: <b>“audit our costs”</b></span><a href="#monitoring">Get monthly monitoring →</a></div>
+      <div class="under"><span>Then ask your agent: <b>“audit our costs”</b></span><a href="#monitoring">Get alerts before the invoice →</a></div>
     </div>
 
       <aside class="receipt" aria-label="Example audit">
@@ -155,15 +155,15 @@ footer p{margin:0;max-width:46em}
 </div>
 
 <section id="how"><div class="wrap">
-  <h2>The expensive mistakes sit between the bill and the code.</h2>
-  <p class="sub">Billing dashboards read one layer. An agent with your repo and your CLIs can read all three, and tell you which line of code is behind a charge.</p>
+  <h2>Agentic development can lead to expensive mistakes</h2>
+  <p class="sub">Overspend looks at cost drivers across every layer of your stack.</p>
   <div class="layers">
-    <div><span class="n">LAYER 1</span><h3>Bill</h3><p>What you were charged, per vendor, per line.</p><pre>GPU compute      <mark>$4,320</mark>
+    <div><span class="n">LAYER 1</span><h3>Compute</h3><p>Charges per vendor, per line.</p><pre>GPU compute      <mark>$4,320</mark>
 11 pods × 720 h</pre></div>
-    <div><span class="n">LAYER 2</span><h3>Config</h3><p>What is provisioned and switched on right now.</p><pre>fleet_size: 11
+    <div><span class="n">LAYER 2</span><h3>Config</h3><p>Settings determine your ultimate bill.</p><pre>fleet_size: 11
 autoscale:  <mark>off</mark>
 min_pods:   <mark>11</mark></pre></div>
-    <div><span class="n">LAYER 3</span><h3>Code</h3><p>Why it is set that way, and what depends on it.</p><pre>// worker.ts:41
+    <div><span class="n">LAYER 3</span><h3>Code</h3><p>Business logic determines how you use your services.</p><pre>// worker.ts:41
 const IDLE_MS = <mark>600_000</mark>
 // job takes ~4 s</pre></div>
   </div>
@@ -172,7 +172,7 @@ const IDLE_MS = <mark>600_000</mark>
 
 <section id="providers"><div class="wrap">
   <h2>70 providers. The stack your agent would pick.</h2>
-  <p class="sub">A playbook for each: what the vendor bills on, what inflates it, and what looks like waste but is not. Anything not listed gets the general checklist.</p>
+  <p class="sub">We’ve written playbooks for the modern vendor stack: what the vendor bills on, what inflates it, and what looks like waste but is not. Anything not listed gets the general checklist.</p>
   <div class="wall">
       <div class="group">
         <h3>Hosting</h3>
@@ -219,12 +219,12 @@ const IDLE_MS = <mark>600_000</mark>
         <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"/></svg><span>GitHub Copilot</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude</span></li><li><span class="dot" aria-hidden="true"></span><span>ChatGPT</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></svg><span>Linear</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg><span>Figma</span></li><li><span class="dot" aria-hidden="true"></span><span>Slack</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg><span>Notion</span></li></ul>
       </div>
   </div>
-  <p class="note">Four playbooks have been run against real accounts. The rest were built from each vendor’s current pricing page and are marked that way in the repo. Playbooks hold no prices: the skill reads them from your invoice or the vendor’s page on the day.</p>
+  <p class="note">Playbooks hold no prices: the skill reads them from your invoice or the vendor’s page on the day.</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Every cut comes with its cost.</h2>
-  <p class="sub">A list of things to cancel is easy. overspend states the trade-off for each one, and tells you when a charge that looks like waste is holding something up.</p>
+  <h2>Cost management involves tradeoffs</h2>
+  <p class="sub">A list of things to cancel is easy. Overspend explains the trade-off for each one, and tells you when a charge actually matters.</p>
   <div class="two">
     <div class="finding"><span class="tag">Do now · −$50/month</span><h3>Drop concurrent builds from 3 to 1</h3>
       <dl><dt>Evidence</dt><dd>Builds overlapped for about 4 hours in 30 days. Average build: 0.9 minutes.</dd>
@@ -259,12 +259,12 @@ const IDLE_MS = <mark>600_000</mark>
 <section id="monitoring"><div class="wrap wait">
   <div>
     <div class="kicker"><i></i>In development</div>
-    <h2>An audit is one day. Bills drift every month.</h2>
-    <p class="sub" style="margin-bottom:22px">Monitoring re-runs the audit on a schedule and tells you what changed. Join the list for early access.</p>
+    <h2>Get warned before the bill arrives.</h2>
+    <p class="sub" style="margin-bottom:22px">An audit finds what already went wrong. Alerts watch your usage and tell you the day something starts costing more than it should. Join the list for early access.</p>
     <ul>
-      <li><i>01</i><span><b>What changed since last month.</b> New charges, savings that landed, findings still open.</span></li>
-      <li><i>02</i><span><b>Alerts before the invoice.</b> A vendor with no ceiling set, a plan about to tip into the next tier.</span></li>
-      <li><i>03</i><span><b>Benchmarks.</b> What teams your size pay for the same stack.</span></li>
+      <li><i>01</i><span><b>Spend spikes.</b> A loop calling an LLM API all night, a job that never scales back down.</span></li>
+      <li><i>02</i><span><b>Tier and overage warnings.</b> A plan about to tip into the next tier, a quota at 80% mid-month.</span></li>
+      <li><i>03</i><span><b>Missing ceilings.</b> A vendor with no spend limit set, flagged before it matters.</span></li>
     </ul>
   </div>
   <form class="wl" id="wl" novalidate>
@@ -275,12 +275,12 @@ const IDLE_MS = <mark>600_000</mark>
     <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
     <button class="btn" type="submit">Join the waitlist</button>
     <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
-    <small>One email when monitoring opens. Nothing else.</small>
+    <small>One email when alerts open. Nothing else.</small>
   </form>
 </div></section>
 
 <div class="wrap"><footer>
-  <p>overspend is MIT licensed. © 2026 Duer Ventures LLC. Provider names and marks belong to their owners; listing a provider means the skill has a playbook for it, not that the provider endorses it.</p>
+  <p>overspend is MIT licensed. © 2026 Duer Ventures LLC.</p>
   <p><a href="https://github.com/overspendhq/skills">GitHub</a> · <a href="/logos">Logo options</a></p>
 </footer></div>
 <template id="logo-a"><span class="lg lg-a"><span class="x">over<svg class="pen" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 22 5, 38 15, 58 8 S 88 9, 98 6" /></svg></span>spend</span></template><template id="logo-b"><span class="lg lg-b"><svg viewBox="0 0 28 34" aria-hidden="true"><path class="paper" d="M2 1h24v27l-4 4-4-4-4 4-4-4-4 4-4-4z"/><path class="ln" d="M7 8h14M7 20h9"/><path class="cut" d="M6 14h16"/></svg>overspend</span></template><template id="logo-c"><span class="lg lg-c"><svg viewBox="0 0 34 34" aria-hidden="true"><path class="coin" d="M17 17 L17 3 A14 14 0 1 0 31 17 Z"/><path class="slice" d="M20 14 L20 1.5 A12.5 12.5 0 0 1 32.5 14 Z"/></svg>verspend</span></template><template id="logo-d"><span class="lg lg-d"><span class="badge" aria-hidden="true"></span>OVERSPEND</span></template>

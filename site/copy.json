@@ -2,26 +2,26 @@
   "_how_to_edit": "Every word on the landing page lives in this file. Change the text between the quotes, save, and push: the site rebuilds itself. **double stars** make bold text. ~~double tildes~~ draw the red pen strike (headline only). {count} becomes the number of providers and {install} the install command. Keep the quotes, commas and brackets as they are.",
 
   "meta": {
-    "title": "overspend: find what your engineering stack is wasting",
-    "description": "An open agent skill that audits your engineering spend across {count} providers. It reads the bill, the live config and your code together, and tells you what to cut and what each cut costs you."
+    "title": "overspend: find wasted engineering spend",
+    "description": "An open agent skill that audits your engineering spend across {count} providers. It scans your bill, configurations, and code, and recommends opportunities to save."
   },
 
   "nav": {
-    "providers": "Providers",
+    "providers": "Supported Providers",
     "how": "How it works",
-    "monitoring": "Monitoring",
+    "monitoring": "Alerts",
     "github": "GitHub",
     "install": "Install"
   },
 
   "hero": {
     "kicker": "Open agent skill · MIT · read-only",
-    "headline": "Stop paying for what you ~~don’t use.~~",
-    "lede": "overspend audits your engineering spend. It reads the bill, the live config and your code together, then tells you what to cut, what to keep, and what each cut costs you.",
+    "headline": "Stop paying for services you ~~don’t need~~",
+    "lede": "Overspend audits your engineering spend by looking at configurations, code, and bills. It flags wasted spend and recommends opportunities to save.",
     "copy_button": "Copy",
     "copied": "Copied",
     "after_install": "Then ask your agent: **“audit our costs”**",
-    "monitoring_link": "Get monthly monitoring →"
+    "monitoring_link": "Get alerts before the invoice →"
   },
 
   "receipt": {
@@ -47,25 +47,25 @@
   },
 
   "how": {
-    "headline": "The expensive mistakes sit between the bill and the code.",
-    "sub": "Billing dashboards read one layer. An agent with your repo and your CLIs can read all three, and tell you which line of code is behind a charge.",
+    "headline": "Agentic development can lead to expensive mistakes",
+    "sub": "Overspend looks at cost drivers across every layer of your stack.",
     "layers": [
-      { "label": "LAYER 1", "title": "Bill", "text": "What you were charged, per vendor, per line." },
-      { "label": "LAYER 2", "title": "Config", "text": "What is provisioned and switched on right now." },
-      { "label": "LAYER 3", "title": "Code", "text": "Why it is set that way, and what depends on it." }
+      { "label": "LAYER 1", "title": "Compute", "text": "Charges per vendor, per line." },
+      { "label": "LAYER 2", "title": "Config", "text": "Settings determine your ultimate bill." },
+      { "label": "LAYER 3", "title": "Code", "text": "Business logic determines how you use your services." }
     ],
     "finding": "Finding: a worker holds a GPU for ten minutes after a four-second job. One constant, most of the fleet."
   },
 
   "providers": {
     "headline": "{count} providers. The stack your agent would pick.",
-    "sub": "A playbook for each: what the vendor bills on, what inflates it, and what looks like waste but is not. Anything not listed gets the general checklist.",
-    "note": "Four playbooks have been run against real accounts. The rest were built from each vendor’s current pricing page and are marked that way in the repo. Playbooks hold no prices: the skill reads them from your invoice or the vendor’s page on the day."
+    "sub": "We’ve written playbooks for the modern vendor stack: what the vendor bills on, what inflates it, and what looks like waste but is not. Anything not listed gets the general checklist.",
+    "note": "Playbooks hold no prices: the skill reads them from your invoice or the vendor’s page on the day."
   },
 
   "findings": {
-    "headline": "Every cut comes with its cost.",
-    "sub": "A list of things to cancel is easy. overspend states the trade-off for each one, and tells you when a charge that looks like waste is holding something up.",
+    "headline": "Cost management involves tradeoffs",
+    "sub": "A list of things to cancel is easy. Overspend explains the trade-off for each one, and tells you when a charge actually matters.",
     "cut": {
       "tag": "Do now · −$50/month",
       "title": "Drop concurrent builds from 3 to 1",
@@ -107,12 +107,12 @@
 
   "monitoring": {
     "kicker": "In development",
-    "headline": "An audit is one day. Bills drift every month.",
-    "sub": "Monitoring re-runs the audit on a schedule and tells you what changed. Join the list for early access.",
+    "headline": "Get warned before the bill arrives.",
+    "sub": "An audit finds what already went wrong. Alerts watch your usage and tell you the day something starts costing more than it should. Join the list for early access.",
     "points": [
-      { "title": "What changed since last month.", "text": "New charges, savings that landed, findings still open." },
-      { "title": "Alerts before the invoice.", "text": "A vendor with no ceiling set, a plan about to tip into the next tier." },
-      { "title": "Benchmarks.", "text": "What teams your size pay for the same stack." }
+      { "title": "Spend spikes.", "text": "A loop calling an LLM API all night, a job that never scales back down." },
+      { "title": "Tier and overage warnings.", "text": "A plan about to tip into the next tier, a quota at 80% mid-month." },
+      { "title": "Missing ceilings.", "text": "A vendor with no spend limit set, flagged before it matters." }
     ],
     "email_label": "Work email",
     "email_placeholder": "you@company.com",
@@ -120,7 +120,7 @@
     "spend_blank": "Prefer not to say",
     "spend_options": ["Under $5k", "$5k to $20k", "$20k to $100k", "Over $100k"],
     "button": "Join the waitlist",
-    "small": "One email when monitoring opens. Nothing else.",
+    "small": "One email when alerts open. Nothing else.",
     "saving": "Saving…",
     "success": "You are on the list.",
     "invalid": "That email does not look right.",
@@ -128,7 +128,7 @@
   },
 
   "footer": {
-    "legal": "overspend is MIT licensed. © 2026 Duer Ventures LLC. Provider names and marks belong to their owners; listing a provider means the skill has a playbook for it, not that the provider endorses it.",
+    "legal": "overspend is MIT licensed. © 2026 Duer Ventures LLC.",
     "github": "GitHub",
     "logos": "Logo options"
   }
