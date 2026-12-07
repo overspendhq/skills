@@ -1,0 +1,31 @@
+# overspend
+
+> An open agent skill that audits your engineering spend across 70 providers. It scans your bill, configurations, and code, and recommends opportunities to save.
+
+overspend is a free, open-source agent skill (MIT). It runs inside a coding agent such as Claude Code, on the user's own machine, with the user's repo and logged-in CLIs. It is read-only: it reports what to cut and what each cut costs, and never changes a plan, seat or setting.
+
+## Use it
+
+- Install: `npx skills add overspendhq/skills`
+- Run: ask the agent to "audit our costs"
+- Output: `overspend/REPORT.md`, `overspend/REPORT.html` and `overspend/summary.json` in the working directory
+
+## Pages
+
+- [Landing page as Markdown](https://www.overspend.dev/index.md): what it does, the 70 supported providers, install steps
+- [Example report](https://www.overspend.dev/example): a full audit of an invented team, in the format the skill writes
+
+## Source
+
+- [Repository](https://github.com/overspendhq/skills)
+- [SKILL.md](https://raw.githubusercontent.com/overspendhq/skills/main/skills/overspend/SKILL.md): the workflow and rules the agent follows
+- [Vendor index](https://raw.githubusercontent.com/overspendhq/skills/main/skills/overspend/playbooks/INDEX.md): every supported vendor, its playbook file, and whether the playbook has been run on a real account
+- [Ways in per vendor](https://raw.githubusercontent.com/overspendhq/skills/main/skills/overspend/references/access.md): how the skill reads each vendor's bill and usage
+- [Request a vendor](https://github.com/overspendhq/skills/issues/new)
+
+## Facts
+
+- Price: free. Licence: MIT. Publisher: Duer Ventures LLC.
+- Supported providers (70): Vercel, Fly.io, Cloudflare, Railway, Render, Netlify, Supabase, Neon, PlanetScale, Turso, Convex, MongoDB Atlas, Firebase, Upstash, Pinecone, Algolia, Anthropic, OpenAI, OpenRouter, Gemini, AWS Bedrock, Together, Fireworks, xAI, Replicate, fal, Modal, RunPod, ElevenLabs, GPU marketplaces, Clerk, Auth0, WorkOS, Resend, Loops, Postmark, SendGrid, Customer.io, Twilio, Intercom, PostHog, Mixpanel, Amplitude, Segment, Statsig, LaunchDarkly, Sentry, Datadog, Axiom, Better Stack, Grafana Cloud, Honeycomb, Inngest, Trigger.dev, GitHub Actions, Depot, Browserbase, E2B, Firecrawl, Mux, Cloudinary, UploadThing, Stripe, GitHub Copilot, Claude, ChatGPT, Linear, Figma, Slack, Notion.
+- Playbooks hold no prices; the skill reads prices from the user's invoice or the vendor's pricing page on the day.
+- Proactive spend alerts are in development; there is a waitlist on the landing page.

@@ -1,7 +1,7 @@
 // Turns copy.json into the landing page HTML. Pure: no Node APIs, so the
 // build and the in-browser copy editor run the same code.
 export function renderIndex(C, X) {
-  const { STARS, GH_MARK, COUNT, INSTALL, REPO, PEN, FAVICON, FONTS, BASE_CSS, PAGE_CSS, LOGO_HTML, logoTemplates, wall, preview } = X;
+  const { HEAD_EXTRA, STARS, GH_MARK, COUNT, INSTALL, REPO, PEN, FAVICON, FONTS, BASE_CSS, PAGE_CSS, LOGO_HTML, logoTemplates, wall, preview } = X;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // t(): plain text with {count}/{install} filled in. m(): the same, plus **bold** and ~~strike~~.
 const t = (s) => esc(String(s).replaceAll('{count}', COUNT).replaceAll('{install}', INSTALL));
@@ -24,6 +24,7 @@ const head = (title, desc, css) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
+${HEAD_EXTRA || ''}
 ${FAVICON}
 ${FONTS}
 <style>${BASE_CSS}${css}</style></head>`;

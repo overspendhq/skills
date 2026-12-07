@@ -9,6 +9,7 @@ import { renderIndex } from './render.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const REPO = 'https://github.com/overspendhq/skills';
 const INSTALL = 'npx skills add overspendhq/skills';
+const SITE = 'https://www.overspend.dev';
 
 // [display name, icon file in src/icons or null]
 const PROVIDERS = [
@@ -229,13 +230,127 @@ try {
 const head = (title, desc, css) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">
-<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
+<meta name="robots" content="noindex">
 ${FAVICON}
 ${FONTS}
 <style>${BASE_CSS}${css}</style></head>`;
 
 
 const logoTemplates = Object.entries(LOGOS).map(([k, l]) => `<template id="logo-${k}">${l.html}</template>`).join('');
+
+// ---- Search engines and agents ----
+// plain(): copy with the markup taken out, for meta tags and the Markdown page.
+const plain = (s) => String(s).replaceAll('{count}', COUNT).replaceAll('{install}', INSTALL)
+  .replace(/\*\*|~~/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
+const attr = (s) => plain(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const social = (path) => `<link rel="canonical" href="${SITE}${path}">
+<meta property="og:url" content="${SITE}${path}"><meta property="og:site_name" content="overspend">
+<meta property="og:image" content="${SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}/og.jpg">
+<link rel="apple-touch-icon" href="/avatar.png">`;
+const LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: 'overspend', description: plain(C.meta.description) },
+    { '@type': 'Organization', '@id': SITE + '/#org', name: 'overspend', url: SITE + '/', logo: SITE + '/avatar.png', sameAs: ['https://github.com/overspendhq'] },
+    { '@type': 'SoftwareApplication', '@id': SITE + '/#skill', name: 'overspend', url: SITE + '/',
+      description: plain(C.meta.description), applicationCategory: 'DeveloperApplication', operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      license: 'https://opensource.org/licenses/MIT', downloadUrl: REPO, installUrl: REPO,
+      publisher: { '@id': SITE + '/#org' } },
+  ],
+};
+const HEAD_EXTRA = `${social('/')}
+<link rel="alternate" type="text/markdown" href="/index.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for language models">
+<script type="application/ld+json">${JSON.stringify(LD).replace(/</g, '\\u003c')}</script>`;
+
+// The landing page as Markdown: the same words, for agents that would rather not parse HTML.
+const md = `# ${plain(C.hero.headline)}
+
+${plain(C.hero.lede)}
+
+- Open agent skill, MIT licensed, read-only. It never changes or cancels anything.
+- Install: \`${INSTALL}\`
+- Then ask your agent: "audit our costs"
+- Source: ${REPO}
+- Example report: ${SITE}/example
+
+## ${plain(C.how.headline)}
+
+${plain(C.how.sub)}
+
+${C.how.layers.map((l) => `- **${plain(l.title)}.** ${plain(l.text)}`).join('\n')}
+
+## ${plain(C.providers.headline)}
+
+${plain(C.providers.sub)}
+
+${PROVIDERS.map(([g, list]) => `- **${g}:** ${list.map(([n]) => n).join(', ')}`).join('\n')}
+
+${plain(C.providers.note)}
+
+Request a vendor: ${REPO}/issues/new
+
+## ${plain(C.findings.headline)}
+
+${plain(C.findings.sub)}
+
+${C.findings.rules.map((r) => `- **${plain(r.title)}.** ${plain(r.text)}`).join('\n')}
+
+## ${plain(C.install.headline)}
+
+${plain(C.install.sub)}
+
+${C.install.steps.map((st, i) => `${i + 1}. **${plain(st.title)}:** \`${plain(st.code)}\`. ${plain(st.text)}`).join('\n')}
+
+## ${plain(C.alerts.headline)} (${plain(C.alerts.kicker).toLowerCase()})
+
+${plain(C.alerts.sub)}
+
+${C.alerts.points.map((pt) => `- **${plain(pt.title)}** ${plain(pt.text)}`).join('\n')}
+
+Waitlist: ${SITE}/#alerts
+
+---
+${plain(C.footer.legal)}
+`;
+
+const llms = `# overspend
+
+> ${plain(C.meta.description)}
+
+overspend is a free, open-source agent skill (MIT). It runs inside a coding agent such as Claude Code, on the user's own machine, with the user's repo and logged-in CLIs. It is read-only: it reports what to cut and what each cut costs, and never changes a plan, seat or setting.
+
+## Use it
+
+- Install: \`${INSTALL}\`
+- Run: ask the agent to "audit our costs"
+- Output: \`overspend/REPORT.md\`, \`overspend/REPORT.html\` and \`overspend/summary.json\` in the working directory
+
+## Pages
+
+- [Landing page as Markdown](${SITE}/index.md): what it does, the ${COUNT} supported providers, install steps
+- [Example report](${SITE}/example): a full audit of an invented team, in the format the skill writes
+
+## Source
+
+- [Repository](${REPO})
+- [SKILL.md](https://raw.githubusercontent.com/overspendhq/skills/main/skills/overspend/SKILL.md): the workflow and rules the agent follows
+- [Vendor index](https://raw.githubusercontent.com/overspendhq/skills/main/skills/overspend/playbooks/INDEX.md): every supported vendor, its playbook file, and whether the playbook has been run on a real account
+- [Ways in per vendor](https://raw.githubusercontent.com/overspendhq/skills/main/skills/overspend/references/access.md): how the skill reads each vendor's bill and usage
+- [Request a vendor](${REPO}/issues/new)
+
+## Facts
+
+- Price: free. Licence: MIT. Publisher: Duer Ventures LLC.
+- Supported providers (${COUNT}): ${PROVIDERS.flatMap(([, list]) => list.map(([n]) => n)).join(', ')}.
+- Playbooks hold no prices; the skill reads prices from the user's invoice or the vendor's pricing page on the day.
+- Proactive spend alerts are in development; there is a waitlist on the landing page.
+`;
+const today = new Date().toISOString().slice(0, 10);
+const robots = `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /logos\n\nSitemap: ${SITE}/sitemap.xml\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/example'].map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 
 // Everything the template needs besides the words. The copy editor embeds this too.
 // Star count, read when the site is built. Shown only once it is worth showing.
@@ -247,7 +362,7 @@ try {
   if (n >= STAR_FLOOR) STARS = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
 } catch {}
 const GH_MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
-export const X = { STARS, GH_MARK, COUNT, INSTALL, REPO, PEN, FAVICON, FONTS, BASE_CSS, PAGE_CSS, LOGO_HTML: LOGOS[DEFAULT_LOGO].html, logoTemplates, wall, preview: false };
+export const X = { HEAD_EXTRA, STARS, GH_MARK, COUNT, INSTALL, REPO, PEN, FAVICON, FONTS, BASE_CSS, PAGE_CSS, LOGO_HTML: LOGOS[DEFAULT_LOGO].html, logoTemplates, wall, preview: false };
 export { C };
 const index = renderIndex(C, X);
 
@@ -275,4 +390,8 @@ ${Object.entries(LOGOS).map(([k, l]) => `<div class="opt"><div class="stage"><di
 mkdirSync(join(here, 'public'), { recursive: true });
 writeFileSync(join(here, 'public/index.html'), index);
 writeFileSync(join(here, 'public/logos.html'), logos);
+writeFileSync(join(here, 'public/index.md'), md);
+writeFileSync(join(here, 'public/llms.txt'), llms);
+writeFileSync(join(here, 'public/robots.txt'), robots);
+writeFileSync(join(here, 'public/sitemap.xml'), sitemap);
 console.log(`built: ${COUNT} providers`);
