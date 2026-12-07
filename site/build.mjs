@@ -261,6 +261,7 @@ const LD = {
   ],
 };
 const HEAD_EXTRA = `${social('/')}
+<meta name="google-site-verification" content="P4kSxyCiBExp4M6ZBGlDhlPiL-R2MbbRkXj8w55GweA">
 <link rel="alternate" type="text/markdown" href="/index.md" title="This page as Markdown">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for language models">
 <script type="application/ld+json">${JSON.stringify(LD).replace(/</g, '\\u003c')}</script>`;
