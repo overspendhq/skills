@@ -1,6 +1,6 @@
 ---
 name: overspend
-description: Audit what an engineering team spends on infrastructure and tools, and find what can be cut, shrunk, moved or renegotiated. Reads the bill, the live configuration and the code together, so a finding can say which line of code is behind a charge and what would break if the charge went away. Use when asked to "audit our costs", "cut the bill", "why is Vercel/Fly/AWS so expensive", "find unused subscriptions", "what are we overpaying for", "are we over-provisioned", or before a budget review or renewal. Read-only: it reports and ranks, it never changes or cancels anything.
+description: Audit what an engineering team spends on infrastructure and tools, and find what can be cut, shrunk, moved or renegotiated. Reads the bill, the live configuration and the code together, so a finding can say which line of code is behind a charge and what would break if the charge went away. Use when asked to "audit our costs", "cut the bill", "why is Vercel/Fly/AWS so expensive", "find unused subscriptions", "what are we overpaying for", "are we over-provisioned", or before a budget review or renewal. It is read-only and never changes or cancels anything.
 ---
 
 # Overspend
