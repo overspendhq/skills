@@ -36,14 +36,14 @@ const SAMPLES = [
 ];
 const card = (f, cls) => `<div class="finding${cls}"><span class="tag">${t(f.tag)}</span><h3>${t(f.title)}</h3>
       <dl>${f.rows.map(([k, v]) => `<dt>${t(k)}</dt><dd>${m(v)}</dd>`).join('\n      ')}</dl></div>`;
-const F = C.findings, I = C.install, M = C.monitoring;
+const F = C.findings, I = C.install, M = C.alerts;
 
 const index = `${head(t(C.meta.title), t(C.meta.description), PAGE_CSS)}
 <body>
 <div class="wrap">
   <header class="top">
     <a href="/" id="logo" aria-label="overspend" style="text-decoration:none">${LOGO_HTML}</a>
-    <nav><a href="#providers">${t(C.nav.providers)}</a><a href="#how">${t(C.nav.how)}</a><a href="#monitoring">${t(C.nav.monitoring)}</a><a href="${REPO}">${t(C.nav.github)}</a><a class="btn" href="#install">${t(C.nav.install)}</a></nav>
+    <nav><a href="#providers">${t(C.nav.providers)}</a><a href="#how">${t(C.nav.how)}</a><a href="#alerts">${t(C.nav.alerts)}</a><a href="${REPO}">${t(C.nav.github)}</a><a class="btn" href="#install">${t(C.nav.install)}</a></nav>
   </header>
 
   <main>
@@ -55,7 +55,7 @@ const index = `${head(t(C.meta.title), t(C.meta.description), PAGE_CSS)}
       <div class="install" id="install-top">
         <code><b>$ </b>${INSTALL}</code><button type="button" data-copy="${INSTALL}">${t(C.hero.copy_button)}</button>
       </div>
-      <div class="under"><span>${m(C.hero.after_install)}</span><a href="#monitoring">${t(C.hero.monitoring_link)}</a></div>
+      <div class="under"><span>${m(C.hero.after_install)}</span><a href="#alerts">${t(C.hero.alerts_link)}</a></div>
     </div>
 ${receipt}
   </div>
@@ -101,7 +101,7 @@ ${receipt}
   <p style="margin-top:30px"><a class="btn" style="background:var(--paper);color:var(--ink);border-color:var(--paper)" href="${REPO}">${t(I.github_button)}</a></p>
 </div></section>
 
-<section id="monitoring"><div class="wrap wait">
+<section id="alerts"><div class="wrap wait">
   <div>
     <div class="kicker"><i></i>${t(M.kicker)}</div>
     <h2>${m(M.headline)}</h2>
