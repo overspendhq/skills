@@ -1,7 +1,7 @@
 // Turns copy.json into the landing page HTML. Pure: no Node APIs, so the
 // build and the in-browser copy editor run the same code.
 export function renderIndex(C, X) {
-  const { COUNT, INSTALL, REPO, PEN, FAVICON, FONTS, BASE_CSS, PAGE_CSS, LOGO_HTML, logoTemplates, wall, preview } = X;
+  const { STARS, GH_MARK, COUNT, INSTALL, REPO, PEN, FAVICON, FONTS, BASE_CSS, PAGE_CSS, LOGO_HTML, logoTemplates, wall, preview } = X;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // t(): plain text with {count}/{install} filled in. m(): the same, plus **bold** and ~~strike~~.
 const t = (s) => esc(String(s).replaceAll('{count}', COUNT).replaceAll('{install}', INSTALL));
@@ -44,7 +44,7 @@ const index = `${head(t(C.meta.title), t(C.meta.description), PAGE_CSS)}
 <div class="wrap">
   <header class="top">
     <a href="/" id="logo" aria-label="overspend" style="text-decoration:none">${LOGO_HTML}</a>
-    <nav><a href="#providers">${t(C.nav.providers)}</a><a href="#how">${t(C.nav.how)}</a><a href="#alerts">${t(C.nav.alerts)}</a><a href="${REPO}">${t(C.nav.github)}</a><a class="btn" href="#install">${t(C.nav.install)}</a></nav>
+    <nav><a href="#providers">${t(C.nav.providers)}</a><a href="#how">${t(C.nav.how)}</a><a href="#alerts">${t(C.nav.alerts)}</a><a class="gh" href="${REPO}">${GH_MARK || ''}<span>${t(C.nav.github)}</span>${STARS ? `<b>★ ${STARS}</b>` : ''}</a><a class="btn" href="#install">${t(C.nav.install)}</a></nav>
   </header>
 
   <main>
@@ -56,7 +56,8 @@ const index = `${head(t(C.meta.title), t(C.meta.description), PAGE_CSS)}
       <div class="install" id="install-top">
         <code><b>$ </b>${INSTALL}</code><button type="button" data-copy="${INSTALL}">${t(C.hero.copy_button)}</button>
       </div>
-      <div class="under"><span>${m(C.hero.after_install)}</span><a href="/example">${t(C.hero.example_link)}</a><a href="#alerts">${t(C.hero.alerts_link)}</a></div>
+      <p class="then">${m(C.hero.after_install)}</p>
+      <div class="under"><a href="/example">${t(C.hero.example_link)}</a><a href="#alerts">${t(C.hero.alerts_link)}</a></div>
     </div>
 ${receipt}
   </div>

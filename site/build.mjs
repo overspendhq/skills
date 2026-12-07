@@ -121,6 +121,10 @@ header.top nav a{text-decoration:none;color:var(--muted)}header.top nav a:hover{
 .btn{display:inline-flex;align-items:center;gap:.5em;font:600 15px var(--body);padding:.7em 1.1em;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink)}.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
 header.top nav a.btn{color:var(--paper)}
+header.top nav a.gh{display:inline-flex;align-items:center;gap:7px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 10px;font-weight:500;white-space:nowrap}
+header.top nav a.gh:hover{border-color:var(--ink)}
+header.top nav a.gh svg{width:16px;height:16px;fill:currentColor}
+header.top nav a.gh b{font-weight:500;color:var(--muted);border-left:1px solid var(--line);padding-left:8px;margin-left:2px}
 .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:44px 0 84px}
 .hero>*,.wait>*,.two>*,.wall>*,.layers>*,.steps>*{min-width:0}
 .kicker{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:.7em;align-items:center}
@@ -136,7 +140,8 @@ h1 .x .pen path{stroke-width:7;stroke-dasharray:1;stroke-dashoffset:1;animation:
 .install code b{color:#8e897c;font-weight:400;user-select:none}
 .install button{font:600 14px var(--body);border:0;border-left:1px solid #33322d;background:#22211d;color:var(--paper);padding:0 20px;cursor:pointer;min-width:92px}
 .install button:hover{background:var(--pen)}
-.under{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:var(--muted)}
+.then{margin:16px 0 0;font-size:15px;color:var(--muted)}
+.under{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:14px;font-size:15px;font-weight:500}
 .under a{color:var(--ink);text-underline-offset:3px}
 /* receipt */
 .receipt{justify-self:end;width:min(430px,100%);background:#fffdf8;font-family:var(--mono);font-size:13.5px;line-height:1.35;padding:26px 24px 34px;transform:rotate(1.6deg);
@@ -233,7 +238,16 @@ ${FONTS}
 const logoTemplates = Object.entries(LOGOS).map(([k, l]) => `<template id="logo-${k}">${l.html}</template>`).join('');
 
 // Everything the template needs besides the words. The copy editor embeds this too.
-export const X = { COUNT, INSTALL, REPO, PEN, FAVICON, FONTS, BASE_CSS, PAGE_CSS, LOGO_HTML: LOGOS[DEFAULT_LOGO].html, logoTemplates, wall, preview: false };
+// Star count, read when the site is built. Shown only once it is worth showing.
+const STAR_FLOOR = 100;
+let STARS = '';
+try {
+  const r = await fetch(REPO.replace('https://github.com/', 'https://api.github.com/repos/'), { headers: { 'User-Agent': 'overspend-site-build' }, signal: AbortSignal.timeout(4000) });
+  const n = r.ok ? (await r.json()).stargazers_count : 0;
+  if (n >= STAR_FLOOR) STARS = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+} catch {}
+const GH_MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
+export const X = { STARS, GH_MARK, COUNT, INSTALL, REPO, PEN, FAVICON, FONTS, BASE_CSS, PAGE_CSS, LOGO_HTML: LOGOS[DEFAULT_LOGO].html, logoTemplates, wall, preview: false };
 export { C };
 const index = renderIndex(C, X);
 
