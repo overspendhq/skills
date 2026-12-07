@@ -1,4 +1,5 @@
-// Builds public/index.html and public/logos.html from the lists below.
+// Builds public/index.html and public/logos.html.
+// Words come from copy.json; providers and logos from the lists below.
 // No dependencies: run `node build.mjs`.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -208,22 +209,30 @@ footer p{margin:0;max-width:46em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .x .pen path{stroke-dashoffset:0}}
 `;
 
-const ROWS = [
-  ['Hosting · 9 seats', '180', 'cut', '6 never deploy. Free viewer role. −$120'],
-  ['Hosting · preview domain', '100', 'keep', 'Auth allowlist trusts it. Stays.'],
-  ['GPU fleet · 11 pods', '4,320', 'cut', 'Peak use is 6, p95 is 3. −$2,300'],
-  ['Database · 3 projects', '85', 'cut', '2 untouched since March. −$50'],
-  ['Error tracking · traces', '312', 'cut', 'Sample rate 1.0 in prod. −$250'],
-  ['Analytics · events', '1,080', 'cut', 'Server events need no profile. −$700'],
-  ['Email · 48k contacts', '450', 'cut', '31k never opened one. −$250'],
-];
+// ---- Copy. Every word on the page comes from copy.json. ----
+let C;
+try {
+  C = JSON.parse(readFileSync(join(here, 'copy.json'), 'utf8'));
+} catch (e) {
+  console.error('\ncopy.json is not valid JSON, so the site was not rebuilt.\n' + e.message +
+    '\nUsually a missing comma or quote near that position.\n');
+  process.exit(1);
+}
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// t(): plain text with {count}/{install} filled in. m(): the same, plus **bold** and ~~strike~~.
+const t = (s) => esc(String(s).replaceAll('{count}', COUNT).replaceAll('{install}', INSTALL));
+const m = (s) => t(s)
+  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+  .replace(/~~(.+?)~~/g, `<span class="x">$1${PEN}</span>`);
+const js = (s) => JSON.stringify(String(s)).replace(/</g, '\\u003c');
 
+const R = C.receipt;
 const receipt = `
       <aside class="receipt" aria-label="Example audit">
-        <div class="hd"><b>OVERSPEND</b><span>example audit · illustrative figures</span></div>
-        ${ROWS.map(([t, amt, kind, why]) => `<div class="row ${kind}"><span class="t">${t}</span><span class="amt">$${amt}</span>${kind === 'keep' ? '<span class="stamp">KEPT</span>' : ''}<span class="why">${why}</span></div>`).join('\n        ')}
-        <div class="tot"><span class="was">Monthly, before</span><span class="was">$6,527</span><span class="save">Found</span><span class="save">−$3,670</span><span>Monthly, after</span><span class="now">$2,857</span></div>
-        <div class="ft">7 lines read · 6 cut · 1 kept on purpose</div>
+        <div class="hd"><b>${t(R.title)}</b><span>${t(R.subtitle)}</span></div>
+        ${R.rows.map((r) => `<div class="row ${r.kept ? 'keep' : 'cut'}"><span class="t">${t(r.item)}</span><span class="amt">${t(r.amount)}</span>${r.kept ? `<span class="stamp">${t(R.kept_stamp)}</span>` : ''}<span class="why">${t(r.note)}</span></div>`).join('\n        ')}
+        <div class="tot"><span class="was">${t(R.before_label)}</span><span class="was">${t(R.before)}</span><span class="save">${t(R.found_label)}</span><span class="save">${t(R.found)}</span><span>${t(R.after_label)}</span><span class="now">${t(R.after)}</span></div>
+        <div class="ft">${t(R.footer)}</div>
       </aside>`;
 
 const head = (title, desc, css) => `<!doctype html>
@@ -236,28 +245,34 @@ ${FONTS}
 
 const logoTemplates = Object.entries(LOGOS).map(([k, l]) => `<template id="logo-${k}">${l.html}</template>`).join('');
 
-const index = `${head(
-  'overspend: find what your engineering stack is wasting',
-  `An open agent skill that audits your engineering spend across ${COUNT} providers. It reads the bill, the live config and your code together, and tells you what to cut and what each cut costs you.`,
-  PAGE_CSS
-)}
+// The code samples in "How it works" are part of the design, not copy.
+const SAMPLES = [
+  `GPU compute      <mark>$4,320</mark>\n11 pods × 720 h`,
+  `fleet_size: 11\nautoscale:  <mark>off</mark>\nmin_pods:   <mark>11</mark>`,
+  `// worker.ts:41\nconst IDLE_MS = <mark>600_000</mark>\n// job takes ~4 s`,
+];
+const card = (f, cls) => `<div class="finding${cls}"><span class="tag">${t(f.tag)}</span><h3>${t(f.title)}</h3>
+      <dl>${f.rows.map(([k, v]) => `<dt>${t(k)}</dt><dd>${m(v)}</dd>`).join('\n      ')}</dl></div>`;
+const F = C.findings, I = C.install, M = C.monitoring;
+
+const index = `${head(t(C.meta.title), t(C.meta.description), PAGE_CSS)}
 <body>
 <div class="wrap">
   <header class="top">
     <a href="/" id="logo" aria-label="overspend" style="text-decoration:none">${LOGOS[DEFAULT_LOGO].html}</a>
-    <nav><a href="#providers">Providers</a><a href="#how">How it works</a><a href="#monitoring">Monitoring</a><a href="${REPO}">GitHub</a><a class="btn" href="#install">Install</a></nav>
+    <nav><a href="#providers">${t(C.nav.providers)}</a><a href="#how">${t(C.nav.how)}</a><a href="#monitoring">${t(C.nav.monitoring)}</a><a href="${REPO}">${t(C.nav.github)}</a><a class="btn" href="#install">${t(C.nav.install)}</a></nav>
   </header>
 
   <main>
   <div class="hero">
     <div>
-      <div class="kicker"><i></i>Open agent skill · MIT · read-only</div>
-      <h1>Stop paying for what you <span class="x">don’t use.${PEN}</span></h1>
-      <p class="lede">overspend audits your engineering spend. It reads the bill, the live config and your code together, then tells you what to cut, what to keep, and what each cut costs you.</p>
+      <div class="kicker"><i></i>${t(C.hero.kicker)}</div>
+      <h1>${m(C.hero.headline)}</h1>
+      <p class="lede">${m(C.hero.lede)}</p>
       <div class="install" id="install-top">
-        <code><b>$ </b>${INSTALL}</code><button type="button" data-copy="${INSTALL}">Copy</button>
+        <code><b>$ </b>${INSTALL}</code><button type="button" data-copy="${INSTALL}">${t(C.hero.copy_button)}</button>
       </div>
-      <div class="under"><span>Then ask your agent: <b style="color:var(--ink)">“audit our costs”</b></span><a href="#monitoring">Get monthly monitoring →</a></div>
+      <div class="under"><span>${m(C.hero.after_install)}</span><a href="#monitoring">${t(C.hero.monitoring_link)}</a></div>
     </div>
 ${receipt}
   </div>
@@ -265,111 +280,91 @@ ${receipt}
 </div>
 
 <section id="how"><div class="wrap">
-  <h2>The expensive mistakes sit between the bill and the code.</h2>
-  <p class="sub">Billing dashboards read one layer. An agent with your repo and your CLIs can read all three, and tell you which line of code is behind a charge.</p>
+  <h2>${m(C.how.headline)}</h2>
+  <p class="sub">${m(C.how.sub)}</p>
   <div class="layers">
-    <div><span class="n">LAYER 1</span><h3>Bill</h3><p>What you were charged, per vendor, per line.</p><pre>GPU compute      <mark>$4,320</mark>
-11 pods × 720 h</pre></div>
-    <div><span class="n">LAYER 2</span><h3>Config</h3><p>What is provisioned and switched on right now.</p><pre>fleet_size: 11
-autoscale:  <mark>off</mark>
-min_pods:   <mark>11</mark></pre></div>
-    <div><span class="n">LAYER 3</span><h3>Code</h3><p>Why it is set that way, and what depends on it.</p><pre>// worker.ts:41
-const IDLE_MS = <mark>600_000</mark>
-// job takes ~4 s</pre></div>
+    ${C.how.layers.map((l, i) => `<div><span class="n">${t(l.label)}</span><h3>${t(l.title)}</h3><p>${m(l.text)}</p><pre>${SAMPLES[i] || ''}</pre></div>`).join('\n    ')}
   </div>
-  <p class="join"><i>→</i><span>Finding: a worker holds a GPU for ten minutes after a four-second job. One constant, most of the fleet.</span></p>
+  <p class="join"><i>→</i><span>${m(C.how.finding)}</span></p>
 </div></section>
 
 <section id="providers"><div class="wrap">
-  <h2>${COUNT} providers. The stack your agent would pick.</h2>
-  <p class="sub">A playbook for each: what the vendor bills on, what inflates it, and what looks like waste but is not. Anything not listed gets the general checklist.</p>
+  <h2>${m(C.providers.headline)}</h2>
+  <p class="sub">${m(C.providers.sub)}</p>
   <div class="wall">${wall}
   </div>
-  <p class="note">Four playbooks have been run against real accounts. The rest were built from each vendor’s current pricing page and are marked that way in the repo. Playbooks hold no prices: the skill reads them from your invoice or the vendor’s page on the day.</p>
+  <p class="note">${m(C.providers.note)}</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Every cut comes with its cost.</h2>
-  <p class="sub">A list of things to cancel is easy. overspend states the trade-off for each one, and tells you when a charge that looks like waste is holding something up.</p>
+  <h2>${m(F.headline)}</h2>
+  <p class="sub">${m(F.sub)}</p>
   <div class="two">
-    <div class="finding"><span class="tag">Do now · −$50/month</span><h3>Drop concurrent builds from 3 to 1</h3>
-      <dl><dt>Evidence</dt><dd>Builds overlapped for about 4 hours in 30 days. Average build: 0.9 minutes.</dd>
-      <dt>Trade-off</dt><dd>Builds queue behind each other during those 4 hours.</dd>
-      <dt>Reversible</dt><dd>Yes, same setting.</dd>
-      <dt>Next step</dt><dd>Settings → Billing → Concurrent builds.</dd></dl></div>
-    <div class="finding kept"><span class="tag">Kept on purpose · $100/month</span><h3>Custom preview domain</h3>
-      <dl><dt>Looks like</dt><dd>A vanity domain for preview links. The second-largest line on the bill.</dd>
-      <dt>Depends on it</dt><dd>An auth redirect allowlist trusts that domain as team-only. The free pattern can be claimed by anyone.</dd>
-      <dt>To cut safely</dt><dd>Change the allowlist first.</dd></dl></div>
+    ${card(F.cut, '')}
+    ${card(F.kept, ' kept')}
   </div>
   <div class="rules" style="margin-top:44px">
-    <div><b>Read-only</b><p>It never changes a plan, removes a seat or cancels anything. You get the exact step to run.</p></div>
-    <div><b>Runs on your machine</b><p>Your agent, your repo, your logged-in CLIs. Nothing is sent anywhere.</p></div>
-    <div><b>No prices from memory</b><p>Every price comes off your invoice or the vendor’s page that day.</p></div>
-    <div><b>Measured, then claimed</b><p>Each saving names its source and window, or says “unmeasured”.</p></div>
+    ${F.rules.map((r) => `<div><b>${t(r.title)}</b><p>${m(r.text)}</p></div>`).join('\n    ')}
   </div>
 </div></section>
 
 <section class="dark" id="install"><div class="wrap">
-  <div class="kicker"><i></i>Free and open</div>
-  <h2>Three steps. About ten minutes.</h2>
-  <p class="sub">Works in Claude Code and any agent that reads skills. You need the repo checked out and the vendor CLIs you already use.</p>
+  <div class="kicker"><i></i>${t(I.kicker)}</div>
+  <h2>${m(I.headline)}</h2>
+  <p class="sub">${m(I.sub)}</p>
   <ol class="steps">
-    <li><h3>Install the skill</h3><code>${INSTALL}</code><p>Or clone the repo and copy <span style="font-family:var(--mono)">skills/overspend</span> into your skills folder.</p></li>
-    <li><h3>Ask for an audit</h3><code>audit our costs</code><p>It lists the vendors it found and asks once for what it cannot see.</p></li>
-    <li><h3>Read the report</h3><code>overspend/REPORT.md</code><p>Do now, Decide, Project, Kept on purpose. Ranked by saving.</p></li>
+    ${I.steps.map((s) => `<li><h3>${t(s.title)}</h3><code>${t(s.code)}</code><p>${m(s.text)}</p></li>`).join('\n    ')}
   </ol>
-  <p style="margin-top:30px"><a class="btn" style="background:var(--paper);color:var(--ink);border-color:var(--paper)" href="${REPO}">View on GitHub</a></p>
+  <p style="margin-top:30px"><a class="btn" style="background:var(--paper);color:var(--ink);border-color:var(--paper)" href="${REPO}">${t(I.github_button)}</a></p>
 </div></section>
 
 <section id="monitoring"><div class="wrap wait">
   <div>
-    <div class="kicker"><i></i>In development</div>
-    <h2>An audit is one day. Bills drift every month.</h2>
-    <p class="sub" style="margin-bottom:22px">Monitoring re-runs the audit on a schedule and tells you what changed. Join the list for early access.</p>
+    <div class="kicker"><i></i>${t(M.kicker)}</div>
+    <h2>${m(M.headline)}</h2>
+    <p class="sub" style="margin-bottom:22px">${m(M.sub)}</p>
     <ul>
-      <li><i>01</i><span><b>What changed since last month.</b> New charges, savings that landed, findings still open.</span></li>
-      <li><i>02</i><span><b>Alerts before the invoice.</b> A vendor with no ceiling set, a plan about to tip into the next tier.</span></li>
-      <li><i>03</i><span><b>Benchmarks.</b> What teams your size pay for the same stack.</span></li>
+      ${M.points.map((p, i) => `<li><i>0${i + 1}</i><span><b>${t(p.title)}</b> ${m(p.text)}</span></li>`).join('\n      ')}
     </ul>
   </div>
   <form class="wl" id="wl" novalidate>
-    <label for="email">Work email</label>
-    <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-    <label for="spend">Monthly engineering spend</label>
-    <select id="spend" name="spend"><option value="">Prefer not to say</option><option>Under $5k</option><option>$5k to $20k</option><option>$20k to $100k</option><option>Over $100k</option></select>
+    <label for="email">${t(M.email_label)}</label>
+    <input id="email" name="email" type="email" autocomplete="email" placeholder="${t(M.email_placeholder)}" required>
+    <label for="spend">${t(M.spend_label)}</label>
+    <select id="spend" name="spend"><option value="">${t(M.spend_blank)}</option>${M.spend_options.map((o) => `<option>${t(o)}</option>`).join('')}</select>
     <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
-    <button class="btn" type="submit">Join the waitlist</button>
+    <button class="btn" type="submit">${t(M.button)}</button>
     <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
-    <small>One email when monitoring opens. Nothing else.</small>
+    <small>${m(M.small)}</small>
   </form>
 </div></section>
 
 <div class="wrap"><footer>
-  <p>overspend is MIT licensed. © 2026 Duer Ventures LLC. Provider names and marks belong to their owners; listing a provider means the skill has a playbook for it, not that the provider endorses it.</p>
-  <p><a href="${REPO}">GitHub</a> · <a href="/logos">Logo options</a></p>
+  <p>${m(C.footer.legal)}</p>
+  <p><a href="${REPO}">${t(C.footer.github)}</a> · <a href="/logos">${t(C.footer.logos)}</a></p>
 </footer></div>
 ${logoTemplates}
 <script>
 (function(){
+  var T={copied:${js(C.hero.copied)},saving:${js(M.saving)},ok:${js(M.success)},bad:${js(M.invalid)},fail:${js(M.failed)}};
   var k=new URLSearchParams(location.search).get('logo');
-  var t=k&&document.getElementById('logo-'+k);
-  if(t){var l=document.getElementById('logo');l.innerHTML='';l.appendChild(t.content.cloneNode(true));}
+  var tp=k&&document.getElementById('logo-'+k);
+  if(tp){var l=document.getElementById('logo');l.innerHTML='';l.appendChild(tp.content.cloneNode(true));}
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
-    navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)});
+    navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){var o=b.textContent;b.textContent=T.copied;setTimeout(function(){b.textContent=o},1400)});
   })});
   var rows=document.querySelectorAll('.receipt .row');
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   rows.forEach(function(r,i){if(still){r.classList.add('on')}else{setTimeout(function(){r.classList.add('on')},1300+i*520)}});
-  var f=document.getElementById('wl'),m=document.getElementById('wl-msg');
+  var f=document.getElementById('wl'),msg=document.getElementById('wl-msg');
   f.addEventListener('submit',function(e){e.preventDefault();
     var d={email:f.email.value,spend:f.spend.value,company:f.company.value};
-    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(d.email)){m.className='msg err';m.textContent='That email does not look right.';f.email.focus();return}
-    var btn=f.querySelector('button');btn.disabled=true;m.className='msg';m.textContent='Saving…';
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(d.email)){msg.className='msg err';msg.textContent=T.bad;f.email.focus();return}
+    var btn=f.querySelector('button');btn.disabled=true;msg.className='msg';msg.textContent=T.saving;
     fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().then(function(j){return{s:r.ok,j:j}})})
-      .then(function(x){if(x.s&&x.j.ok){m.className='msg ok';m.textContent='You are on the list.';f.reset()}else{m.className='msg err';m.textContent=(x.j&&x.j.error)||'Could not save that. Try again in a minute.'}})
-      .catch(function(){m.className='msg err';m.textContent='Could not reach the server. Try again in a minute.'})
+      .then(function(x){if(x.s&&x.j.ok){msg.className='msg ok';msg.textContent=T.ok;f.reset()}else{msg.className='msg err';msg.textContent=(x.j&&x.j.error)||T.fail}})
+      .catch(function(){msg.className='msg err';msg.textContent=T.fail})
       .then(function(){btn.disabled=false});
   });
 })();

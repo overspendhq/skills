@@ -135,7 +135,7 @@ footer p{margin:0;max-width:46em}
       <div class="install" id="install-top">
         <code><b>$ </b>npx skills add hthillman/overspend</code><button type="button" data-copy="npx skills add hthillman/overspend">Copy</button>
       </div>
-      <div class="under"><span>Then ask your agent: <b style="color:var(--ink)">“audit our costs”</b></span><a href="#monitoring">Get monthly monitoring →</a></div>
+      <div class="under"><span>Then ask your agent: <b>“audit our costs”</b></span><a href="#monitoring">Get monthly monitoring →</a></div>
     </div>
 
       <aside class="receipt" aria-label="Example audit">
@@ -249,7 +249,7 @@ const IDLE_MS = <mark>600_000</mark>
   <h2>Three steps. About ten minutes.</h2>
   <p class="sub">Works in Claude Code and any agent that reads skills. You need the repo checked out and the vendor CLIs you already use.</p>
   <ol class="steps">
-    <li><h3>Install the skill</h3><code>npx skills add hthillman/overspend</code><p>Or clone the repo and copy <span style="font-family:var(--mono)">skills/overspend</span> into your skills folder.</p></li>
+    <li><h3>Install the skill</h3><code>npx skills add hthillman/overspend</code><p>Or clone the repo and copy skills/overspend into your skills folder.</p></li>
     <li><h3>Ask for an audit</h3><code>audit our costs</code><p>It lists the vendors it found and asks once for what it cannot see.</p></li>
     <li><h3>Read the report</h3><code>overspend/REPORT.md</code><p>Do now, Decide, Project, Kept on purpose. Ranked by saving.</p></li>
   </ol>
@@ -286,24 +286,25 @@ const IDLE_MS = <mark>600_000</mark>
 <template id="logo-a"><span class="lg lg-a"><span class="x">over<svg class="pen" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 22 5, 38 15, 58 8 S 88 9, 98 6" /></svg></span>spend</span></template><template id="logo-b"><span class="lg lg-b"><svg viewBox="0 0 28 34" aria-hidden="true"><path class="paper" d="M2 1h24v27l-4 4-4-4-4 4-4-4-4 4-4-4z"/><path class="ln" d="M7 8h14M7 20h9"/><path class="cut" d="M6 14h16"/></svg>overspend</span></template><template id="logo-c"><span class="lg lg-c"><svg viewBox="0 0 34 34" aria-hidden="true"><path class="coin" d="M17 17 L17 3 A14 14 0 1 0 31 17 Z"/><path class="slice" d="M20 14 L20 1.5 A12.5 12.5 0 0 1 32.5 14 Z"/></svg>verspend</span></template><template id="logo-d"><span class="lg lg-d"><span class="badge" aria-hidden="true"></span>OVERSPEND</span></template>
 <script>
 (function(){
+  var T={copied:"Copied",saving:"Saving…",ok:"You are on the list.",bad:"That email does not look right.",fail:"Could not save that. Try again in a minute."};
   var k=new URLSearchParams(location.search).get('logo');
-  var t=k&&document.getElementById('logo-'+k);
-  if(t){var l=document.getElementById('logo');l.innerHTML='';l.appendChild(t.content.cloneNode(true));}
+  var tp=k&&document.getElementById('logo-'+k);
+  if(tp){var l=document.getElementById('logo');l.innerHTML='';l.appendChild(tp.content.cloneNode(true));}
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
-    navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)});
+    navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){var o=b.textContent;b.textContent=T.copied;setTimeout(function(){b.textContent=o},1400)});
   })});
   var rows=document.querySelectorAll('.receipt .row');
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   rows.forEach(function(r,i){if(still){r.classList.add('on')}else{setTimeout(function(){r.classList.add('on')},1300+i*520)}});
-  var f=document.getElementById('wl'),m=document.getElementById('wl-msg');
+  var f=document.getElementById('wl'),msg=document.getElementById('wl-msg');
   f.addEventListener('submit',function(e){e.preventDefault();
     var d={email:f.email.value,spend:f.spend.value,company:f.company.value};
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){m.className='msg err';m.textContent='That email does not look right.';f.email.focus();return}
-    var btn=f.querySelector('button');btn.disabled=true;m.className='msg';m.textContent='Saving…';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){msg.className='msg err';msg.textContent=T.bad;f.email.focus();return}
+    var btn=f.querySelector('button');btn.disabled=true;msg.className='msg';msg.textContent=T.saving;
     fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().then(function(j){return{s:r.ok,j:j}})})
-      .then(function(x){if(x.s&&x.j.ok){m.className='msg ok';m.textContent='You are on the list.';f.reset()}else{m.className='msg err';m.textContent=(x.j&&x.j.error)||'Could not save that. Try again in a minute.'}})
-      .catch(function(){m.className='msg err';m.textContent='Could not reach the server. Try again in a minute.'})
+      .then(function(x){if(x.s&&x.j.ok){msg.className='msg ok';msg.textContent=T.ok;f.reset()}else{msg.className='msg err';msg.textContent=(x.j&&x.j.error)||T.fail}})
+      .catch(function(){msg.className='msg err';msg.textContent=T.fail})
       .then(function(){btn.disabled=false});
   });
 })();

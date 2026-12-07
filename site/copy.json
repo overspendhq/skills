@@ -1,0 +1,135 @@
+{
+  "_how_to_edit": "Every word on the landing page lives in this file. Change the text between the quotes, save, and push: the site rebuilds itself. **double stars** make bold text. ~~double tildes~~ draw the red pen strike (headline only). {count} becomes the number of providers and {install} the install command. Keep the quotes, commas and brackets as they are.",
+
+  "meta": {
+    "title": "overspend: find what your engineering stack is wasting",
+    "description": "An open agent skill that audits your engineering spend across {count} providers. It reads the bill, the live config and your code together, and tells you what to cut and what each cut costs you."
+  },
+
+  "nav": {
+    "providers": "Providers",
+    "how": "How it works",
+    "monitoring": "Monitoring",
+    "github": "GitHub",
+    "install": "Install"
+  },
+
+  "hero": {
+    "kicker": "Open agent skill · MIT · read-only",
+    "headline": "Stop paying for what you ~~don’t use.~~",
+    "lede": "overspend audits your engineering spend. It reads the bill, the live config and your code together, then tells you what to cut, what to keep, and what each cut costs you.",
+    "copy_button": "Copy",
+    "copied": "Copied",
+    "after_install": "Then ask your agent: **“audit our costs”**",
+    "monitoring_link": "Get monthly monitoring →"
+  },
+
+  "receipt": {
+    "title": "OVERSPEND",
+    "subtitle": "example audit · illustrative figures",
+    "rows": [
+      { "item": "Hosting · 9 seats", "amount": "$180", "kept": false, "note": "6 never deploy. Free viewer role. −$120" },
+      { "item": "Hosting · preview domain", "amount": "$100", "kept": true, "note": "Auth allowlist trusts it. Stays." },
+      { "item": "GPU fleet · 11 pods", "amount": "$4,320", "kept": false, "note": "Peak use is 6, p95 is 3. −$2,300" },
+      { "item": "Database · 3 projects", "amount": "$85", "kept": false, "note": "2 untouched since March. −$50" },
+      { "item": "Error tracking · traces", "amount": "$312", "kept": false, "note": "Sample rate 1.0 in prod. −$250" },
+      { "item": "Analytics · events", "amount": "$1,080", "kept": false, "note": "Server events need no profile. −$700" },
+      { "item": "Email · 48k contacts", "amount": "$450", "kept": false, "note": "31k never opened one. −$250" }
+    ],
+    "kept_stamp": "KEPT",
+    "before_label": "Monthly, before",
+    "before": "$6,527",
+    "found_label": "Found",
+    "found": "−$3,670",
+    "after_label": "Monthly, after",
+    "after": "$2,857",
+    "footer": "7 lines read · 6 cut · 1 kept on purpose"
+  },
+
+  "how": {
+    "headline": "The expensive mistakes sit between the bill and the code.",
+    "sub": "Billing dashboards read one layer. An agent with your repo and your CLIs can read all three, and tell you which line of code is behind a charge.",
+    "layers": [
+      { "label": "LAYER 1", "title": "Bill", "text": "What you were charged, per vendor, per line." },
+      { "label": "LAYER 2", "title": "Config", "text": "What is provisioned and switched on right now." },
+      { "label": "LAYER 3", "title": "Code", "text": "Why it is set that way, and what depends on it." }
+    ],
+    "finding": "Finding: a worker holds a GPU for ten minutes after a four-second job. One constant, most of the fleet."
+  },
+
+  "providers": {
+    "headline": "{count} providers. The stack your agent would pick.",
+    "sub": "A playbook for each: what the vendor bills on, what inflates it, and what looks like waste but is not. Anything not listed gets the general checklist.",
+    "note": "Four playbooks have been run against real accounts. The rest were built from each vendor’s current pricing page and are marked that way in the repo. Playbooks hold no prices: the skill reads them from your invoice or the vendor’s page on the day."
+  },
+
+  "findings": {
+    "headline": "Every cut comes with its cost.",
+    "sub": "A list of things to cancel is easy. overspend states the trade-off for each one, and tells you when a charge that looks like waste is holding something up.",
+    "cut": {
+      "tag": "Do now · −$50/month",
+      "title": "Drop concurrent builds from 3 to 1",
+      "rows": [
+        ["Evidence", "Builds overlapped for about 4 hours in 30 days. Average build: 0.9 minutes."],
+        ["Trade-off", "Builds queue behind each other during those 4 hours."],
+        ["Reversible", "Yes, same setting."],
+        ["Next step", "Settings → Billing → Concurrent builds."]
+      ]
+    },
+    "kept": {
+      "tag": "Kept on purpose · $100/month",
+      "title": "Custom preview domain",
+      "rows": [
+        ["Looks like", "A vanity domain for preview links. The second-largest line on the bill."],
+        ["Depends on it", "An auth redirect allowlist trusts that domain as team-only. The free pattern can be claimed by anyone."],
+        ["To cut safely", "Change the allowlist first."]
+      ]
+    },
+    "rules": [
+      { "title": "Read-only", "text": "It never changes a plan, removes a seat or cancels anything. You get the exact step to run." },
+      { "title": "Runs on your machine", "text": "Your agent, your repo, your logged-in CLIs. Nothing is sent anywhere." },
+      { "title": "No prices from memory", "text": "Every price comes off your invoice or the vendor’s page that day." },
+      { "title": "Measured, then claimed", "text": "Each saving names its source and window, or says “unmeasured”." }
+    ]
+  },
+
+  "install": {
+    "kicker": "Free and open",
+    "headline": "Three steps. About ten minutes.",
+    "sub": "Works in Claude Code and any agent that reads skills. You need the repo checked out and the vendor CLIs you already use.",
+    "steps": [
+      { "title": "Install the skill", "code": "{install}", "text": "Or clone the repo and copy skills/overspend into your skills folder." },
+      { "title": "Ask for an audit", "code": "audit our costs", "text": "It lists the vendors it found and asks once for what it cannot see." },
+      { "title": "Read the report", "code": "overspend/REPORT.md", "text": "Do now, Decide, Project, Kept on purpose. Ranked by saving." }
+    ],
+    "github_button": "View on GitHub"
+  },
+
+  "monitoring": {
+    "kicker": "In development",
+    "headline": "An audit is one day. Bills drift every month.",
+    "sub": "Monitoring re-runs the audit on a schedule and tells you what changed. Join the list for early access.",
+    "points": [
+      { "title": "What changed since last month.", "text": "New charges, savings that landed, findings still open." },
+      { "title": "Alerts before the invoice.", "text": "A vendor with no ceiling set, a plan about to tip into the next tier." },
+      { "title": "Benchmarks.", "text": "What teams your size pay for the same stack." }
+    ],
+    "email_label": "Work email",
+    "email_placeholder": "you@company.com",
+    "spend_label": "Monthly engineering spend",
+    "spend_blank": "Prefer not to say",
+    "spend_options": ["Under $5k", "$5k to $20k", "$20k to $100k", "Over $100k"],
+    "button": "Join the waitlist",
+    "small": "One email when monitoring opens. Nothing else.",
+    "saving": "Saving…",
+    "success": "You are on the list.",
+    "invalid": "That email does not look right.",
+    "failed": "Could not save that. Try again in a minute."
+  },
+
+  "footer": {
+    "legal": "overspend is MIT licensed. © 2026 Duer Ventures LLC. Provider names and marks belong to their owners; listing a provider means the skill has a playbook for it, not that the provider endorses it.",
+    "github": "GitHub",
+    "logos": "Logo options"
+  }
+}
