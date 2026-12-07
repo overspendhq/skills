@@ -59,7 +59,9 @@
 
   "providers": {
     "headline": "{count} providers. The stack your agent would pick.",
-    "sub": "We’ve written playbooks for the modern vendor stack: what the vendor bills on, what inflates it, and what looks like waste but is not. Anything not listed gets the general checklist.",
+    "sub": "We’ve written playbooks for the modern vendor stack: what the vendor bills on, what inflates it, and what looks like waste but is not.",
+    "request": "Don’t see yours?",
+    "request_link": "Request a vendor →",
     "note": "Playbooks hold no prices: the skill reads them from your invoice or the vendor’s page on the day."
   },
 

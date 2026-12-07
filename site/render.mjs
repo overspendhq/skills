@@ -76,7 +76,8 @@ ${receipt}
   <p class="sub">${m(C.providers.sub)}</p>
   <div class="wall">${wall}
   </div>
-  <p class="note">${m(C.providers.note)}</p>
+  <p class="note">${m(C.providers.request)} <a href="${REPO}/issues/new?title=Vendor%20request%3A%20&body=What%20you%20use%20it%20for%2C%20and%20roughly%20what%20it%20costs%20you%20a%20month%3A">${t(C.providers.request_link)}</a></p>
+  <p class="note" style="margin-top:10px">${m(C.providers.note)}</p>
 </div></section>
 
 <section><div class="wrap">

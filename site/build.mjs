@@ -174,6 +174,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.2vw,56px);l
 .group li{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px 7px 11px;font-size:14.5px;font-weight:500}
 .group li svg{width:16px;height:16px;fill:var(--ink);flex:none}.group li .dot{width:7px;height:7px;border-radius:50%;background:var(--ink);margin:0 4px;flex:none}
 .note{margin-top:34px;font-size:14.5px;color:var(--muted);max-width:52em}
+.note a{color:var(--ink);font-weight:500;text-underline-offset:3px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .finding{background:var(--card);border:1.5px solid var(--ink);border-radius:16px;padding:26px;font-size:15.5px}
 .finding .tag{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pen)}
