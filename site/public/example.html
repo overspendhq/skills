@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Example report · overspend</title>
+<meta name="description" content="An example overspend audit report for an invented 12-engineer team: $6,527 a month seen, $3,670 found, every cut with its trade-off.">
+<style>
+:root{--bg:#F3EFE6;--card:#FBF8F1;--ink:#141412;--mute:#6B675E;--line:rgba(20,20,18,.14);
+  --do:#0E7A4B;--do-bg:#DFF0E6;--decide:#9A6200;--decide-bg:#F8E9C4;--project:#1F5FBF;--project-bg:#DDE8FA;
+  --kept:#5E5A52;--kept-bg:#E7E2D6;--blind:#C42A12;--blind-bg:#FADDD6}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1C1C19;--ink:#F3EFE6;--mute:#A29D91;--line:rgba(243,239,230,.16);
+  --do:#4CCB92;--do-bg:#12301F;--decide:#E8B44A;--decide-bg:#33270B;--project:#7FB0FF;--project-bg:#14233D;
+  --kept:#B4AFA3;--kept-bg:#2A2925;--blind:#FF7A62;--blind-bg:#3A1710}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:30px;line-height:1.15;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:22px;margin:52px 0 6px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px}
+.meta,.lead{color:var(--mute)}
+.lead{margin-bottom:16px;max-width:70ch}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--kept-bg);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0 8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--kept)}
+.tile b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--mute)}
+.tile.do{border-top-color:var(--do)}.tile.decide{border-top-color:var(--decide)}.tile.project{border-top-color:var(--project)}.tile.blind{border-top-color:var(--blind)}
+.bottom{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0}
+.bottom ul{margin:0;padding-left:18px}.bottom li{margin:4px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.do,.pill.full{color:var(--do);background:var(--do-bg)}
+.pill.decide,.pill.partial{color:var(--decide);background:var(--decide-bg)}
+.pill.project{color:var(--project);background:var(--project-bg)}
+.pill.kept,.pill.code{color:var(--kept);background:var(--kept-bg)}
+.pill.blind,.pill.none{color:var(--blind);background:var(--blind-bg)}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--kept);border-radius:10px;padding:16px 20px;margin:12px 0}
+.card.do{border-left-color:var(--do)}.card.decide{border-left-color:var(--decide)}.card.project{border-left-color:var(--project)}.card.blind{border-left-color:var(--blind)}
+.card .head{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.card .save{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card.do .save{color:var(--do)}.card.decide .save{color:var(--decide)}.card.project .save{color:var(--project)}
+.card .sum{font-weight:600;margin:2px 0 10px}
+dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:5px 14px;margin:0;font-size:14.5px}
+dt{color:var(--mute)}dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+@media print{body{background:#fff}.card,.tile,.scroll,.bottom{break-inside:avoid}}
+</style>
+<style>
+.ex{background:var(--ink);color:var(--bg);font-size:14px;padding:10px 24px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center}
+.ex a{color:inherit;font-weight:600;text-underline-offset:3px}
+ul.m{padding-left:18px;font-size:14.5px}ul.m li{margin:4px 0}
+</style>
+</head><body><div class="ex"><span>Example report. The team and every figure are invented; the format and the checks are what overspend writes.</span><a href="/">overspend →</a><a href="/#install">Install the skill →</a></div>
+<div class="wrap">
+
+<h1>Overspend audit: Tallybird</h1>
+<p class="meta">18 November 2026 · usage window 19 October to 18 November · 12 engineers, one monorepo (<code>tallybird/app</code>)</p>
+
+<div class="tiles">
+  <div class="tile"><b>$6,527</b><span>spend seen / month, 6 vendors</span></div>
+  <div class="tile do"><b>$1,070</b><span>Do now · 3 actions</span></div>
+  <div class="tile decide"><b>$2,600</b><span>Decide · 3 actions</span></div>
+  <div class="tile project"><b>not sized</b><span>Project · 2 actions</span></div>
+  <div class="tile blind"><b>3</b><span>bills not read</span></div>
+</div>
+
+<div class="bottom"><ul>
+  <li><b>Spend seen:</b> $6,527/month across 6 vendors. Two thirds of it is the GPU fleet.</li>
+  <li><b>Found:</b> $3,670/month to save ($870 measured, $2,800 estimated), plus 2 findings not yet sized. That takes the seen bill to $2,857.</li>
+  <li><b>Biggest blind spot:</b> the Anthropic bill. The code sends every call to the largest model, and one Admin key would show what that costs.</li>
+</ul></div>
+
+<h2>Every action, ranked</h2>
+<p class="lead">Eight actions. The top three are $3,250 of the $3,670, and two of them are one-line changes.</p>
+<div class="scroll"><table>
+  <tr><th>#</th><th>Status</th><th>Action</th><th>Saving / month</th><th>Effort</th><th>Next step</th></tr>
+  <tr><td>1</td><td><span class="pill decide">Decide</span></td><td>RunPod: drop the fleet floor from 11 pods to 5</td><td class="n">$2,300 estimated</td><td>hours</td><td>Set <code>min_pods: 5</code>, <code>autoscale: on</code> in <code>infra/fleet.yaml</code></td></tr>
+  <tr><td>2</td><td><span class="pill do">Do now</span></td><td>PostHog: stop creating person profiles for server events</td><td class="n">$700 measured</td><td>minutes</td><td>One option in <code>lib/analytics/server.ts</code></td></tr>
+  <tr><td>3</td><td><span class="pill do">Do now</span></td><td>Sentry: sample traces at 10% in production</td><td class="n">$250 estimated</td><td>minutes</td><td><code>tracesSampleRate: 0.1</code> in <code>sentry.server.config.ts</code></td></tr>
+  <tr><td>4</td><td><span class="pill decide">Decide</span></td><td>Loops: archive 31,000 contacts who never opened an email</td><td class="n">$250 estimated</td><td>an hour</td><td>Audience → filter “never opened” → archive</td></tr>
+  <tr><td>5</td><td><span class="pill do">Do now</span></td><td>Vercel: move 6 of 9 seats to the free Viewer role</td><td class="n">$120 measured</td><td>minutes</td><td>Team → Members → change role</td></tr>
+  <tr><td>6</td><td><span class="pill decide">Decide</span></td><td>Supabase: pause two projects untouched since March</td><td class="n">$50 measured</td><td>minutes</td><td>Back up, then Project → Settings → Pause</td></tr>
+  <tr><td>7</td><td><span class="pill project">Project</span></td><td>Anthropic: smaller model for titles, cache the system prompt</td><td class="n">not sized</td><td>a day</td><td>Needs cost by model: see “Open these next”</td></tr>
+  <tr><td>8</td><td><span class="pill project">Project</span></td><td>RunPod: release a pod sooner after each job</td><td class="n">not sized alone</td><td>a day</td><td>Lower <code>IDLE_MS</code>; this is what makes #1 safe</td></tr>
+</table></div>
+
+<h2>Open these next</h2>
+<p class="lead">The Anthropic key is worth ten minutes: it sizes #7 and is probably the third-largest bill. The other two can wait.</p>
+<div class="scroll"><table>
+  <tr><th>Vendor</th><th>Why it matters</th><th>Do this</th><th>Then I can check</th></tr>
+  <tr><td><span class="pill code">Code only</span> Anthropic</td><td>Every summary and every title goes to the largest model; about 41,000 calls in the window by your own request log</td><td>Console → Settings → Admin keys → create one, put it in <code>ANTHROPIC_ADMIN_KEY</code>. Or export the usage CSV from Console → Usage into this folder</td><td>Cost by model and by API key; cache hit rate; sizes #7</td></tr>
+  <tr><td><span class="pill none">Not seen</span> Card statement</td><td>The only way to find subscriptions with no trace in the code</td><td>Export the last three months of the company card as CSV into this folder</td><td>Per-seat tools, forgotten trials, duplicate subscriptions</td></tr>
+  <tr><td><span class="pill code">Code only</span> Clerk</td><td>Billed on returning users; likely small at your size</td><td>Dashboard → Billing: tell me the plan and last month’s retained-user count</td><td>Whether test and bot sign-ups are being counted</td></tr>
+</table></div>
+<p class="meta" style="margin-top:10px">Too small to bother with for now: Upstash, Resend (free tier by your send log), GitHub Actions (inside the included minutes).</p>
+
+<h2>Where the money goes</h2>
+<p class="lead">RunPod is 66% of what I could see. Only $280 of the total is fixed fees; the rest moves with usage, which is why most of it can come down.</p>
+<div class="scroll"><table>
+  <tr><th>Vendor</th><th>Monthly</th><th>Share</th><th>Source</th><th>Access</th><th>Findings</th></tr>
+  <tr><td>RunPod</td><td class="n">$4,320</td><td class="n">66%</td><td>billing API, 11 pods × 720 h</td><td><span class="pill full">Full</span></td><td>#1, #8</td></tr>
+  <tr><td>PostHog</td><td class="n">$1,080</td><td class="n">17%</td><td>billing page, events product</td><td><span class="pill full">Full</span></td><td>#2</td></tr>
+  <tr><td>Loops</td><td class="n">$450</td><td class="n">7%</td><td>October invoice (PDF)</td><td><span class="pill partial">Export</span></td><td>#4</td></tr>
+  <tr><td>Sentry</td><td class="n">$312</td><td class="n">5%</td><td>stats API, spans category</td><td><span class="pill full">Full</span></td><td>#3</td></tr>
+  <tr><td>Vercel</td><td class="n">$280</td><td class="n">4%</td><td><code>vercel usage</code></td><td><span class="pill full">Full</span></td><td>#5, one kept</td></tr>
+  <tr><td>Supabase</td><td class="n">$85</td><td class="n">1%</td><td><code>supabase projects list</code>, org invoice</td><td><span class="pill full">Full</span></td><td>#6</td></tr>
+  <tr><td>Anthropic</td><td class="n">not read</td><td class="n">n/a</td><td>n/a</td><td><span class="pill code">Code only</span></td><td>#7 (tried: env key, which cannot read usage)</td></tr>
+  <tr><td>Clerk</td><td class="n">not read</td><td class="n">n/a</td><td>n/a</td><td><span class="pill code">Code only</span></td><td>none: checked the sign-up flow, nothing found</td></tr>
+  <tr><td>Upstash</td><td class="n">not read</td><td class="n">n/a</td><td>n/a</td><td><span class="pill code">Code only</span></td><td>none: one rate-limit counter, no polling</td></tr>
+  <tr><td>Resend</td><td class="n">$0 derived</td><td class="n">n/a</td><td>send log: 1,900 emails</td><td><span class="pill code">Derived</span></td><td>none: inside the free tier</td></tr>
+  <tr><td>GitHub</td><td class="n">$0 over plan</td><td class="n">n/a</td><td>billing usage API</td><td><span class="pill full">Full</span></td><td>none: 1,410 of 3,000 minutes used</td></tr>
+</table></div>
+
+<h2>Do now</h2>
+<p class="lead">Three changes, $1,070 a month, under an hour between them. None takes anything away from a user.</p>
+<div class="card do"><div class="head"><h3>2. PostHog: stop creating person profiles for server events</h3><span class="save">$700 / month · measured</span></div><p class="sum">Server-side events are billed at the higher rate because each one builds a person profile nobody reads.</p><dl><dt>Evidence</dt><dd>8.1 million of 11.6 million events in the window came from the server library. The bill prices events with person profiles above events without; the difference on 8.1 million is $700.</dd><dt>Why it is this way</dt><dd><code>lib/analytics/server.ts:22</code> captures job and webhook events with the default settings. Those events carry a job ID, not a user.</dd><dt>Trade-off</dt><dd>Server events stop appearing on person pages. Funnels and dashboards built on them are unaffected. I found no insight that filters these events by a person property.</dd><dt>Effort</dt><dd>Minutes, an engineer. Reversible.</dd><dt>Next step</dt><dd>Add <code>$process_person_profile: false</code> to the properties in the server capture helper, deploy, and check the next day’s billing split.</dd></dl></div>
+
+<div class="card do"><div class="head"><h3>3. Sentry: sample traces at 10% in production</h3><span class="save">$250 / month · estimated</span></div><p class="sum">Every request is traced. A tenth of them shows the same slow endpoints.</p><dl><dt>Evidence</dt><dd>38 million spans in the window against a plan that includes 5 million; $312 of overage. <code>sentry.server.config.ts:8</code> sets <code>tracesSampleRate: 1.0</code> with no environment check.</dd><dt>Trade-off</dt><dd>A rare slow request is less likely to have a trace. Errors are not sampled and are unaffected.</dd><dt>Effort</dt><dd>Minutes. Reversible.</dd><dt>Next step</dt><dd>Set <code>tracesSampleRate</code> to <code>0.1</code> in production; keep <code>1.0</code> for the checkout route with a sampler if you want full coverage there.</dd></dl></div>
+
+<div class="card do"><div class="head"><h3>5. Vercel: move 6 of 9 seats to the Viewer role</h3><span class="save">$120 / month · measured</span></div><p class="sum">Six people on the team have never deployed. Viewing is free.</p><dl><dt>Evidence</dt><dd>9 paid seats at $20. Deployments in the last 90 days came from 3 members. The other 6 are design, support and two founders.</dd><dt>Trade-off</dt><dd>Viewers cannot deploy or change settings. They still see previews, logs and comments.</dd><dt>Effort</dt><dd>Minutes, a team owner. Reversible at any time.</dd><dt>Next step</dt><dd>Team → Settings → Members → set each of the six to Viewer.</dd></dl></div>
+
+
+<h2>Decide</h2>
+<p class="lead">Three calls worth $2,600 a month. The fleet floor is the one that matters: it is 63% of everything found.</p>
+<div class="card decide"><div class="head"><h3>1. RunPod: drop the fleet floor from 11 pods to 5</h3><span class="save">$2,300 / month · estimated</span></div><p class="sum">Eleven GPUs run all month. Six is the most you have ever used at once, and three covers 95% of minutes.</p><dl><dt>Evidence</dt><dd>Per-minute concurrency from the job table over 30 days: peak 6, p95 3, median 1. No job at all in 31% of minutes. 11 pods × 720 hours × $0.545 = $4,320; a floor of 5 with bursts to 11 comes to about $2,020.</dd><dt>Why it is this way</dt><dd><code>infra/fleet.yaml:12</code> has <code>min_pods: 11</code> and <code>autoscale: off</code>. The commit message from April says “pin fleet for launch week”.</dd><dt>Trade-off</dt><dd>Above five concurrent jobs, a new job waits for a pod to start: about 70 seconds, by your own cold-start logs. That happened in 0.4% of minutes.</dd><dt>Effort</dt><dd>Hours, the engineer who owns the fleet. Reversible in one deploy.</dd><dt>Next step</dt><dd>Set <code>min_pods: 5</code> and <code>autoscale: on</code>; watch queue wait for a week. Doing #8 first makes this safer.</dd></dl></div>
+
+<div class="card decide"><div class="head"><h3>4. Loops: archive 31,000 contacts who never opened an email</h3><span class="save">$250 / month · estimated</span></div><p class="sum">You pay per subscribed contact, and two thirds of them have never opened anything.</p><dl><dt>Evidence</dt><dd>The October invoice bills the 50,000-contact tier at $450. Your own users table has 48,200 rows sent to Loops; the audience export you gave me shows 31,400 with zero opens since they were added. Without them you sit in the 20,000 tier.</dd><dt>Why it is this way</dt><dd><code>app/api/signup/route.ts:57</code> adds every new account as a subscribed contact, before the email address is verified.</dd><dt>Trade-off</dt><dd>You cannot email archived contacts until they come back. Some of the 31,400 are real people who simply never open product email.</dd><dt>Effort</dt><dd>An hour. Archiving is reversible; contacts keep their history.</dd><dt>Next step</dt><dd>Archive the never-opened segment, then move the Loops call to after email verification so the list stops refilling.</dd></dl></div>
+
+<div class="card decide"><div class="head"><h3>6. Supabase: pause two projects untouched since March</h3><span class="save">$50 / month · measured</span></div><p class="sum">Two of three projects have had no connection in eight months.</p><dl><dt>Evidence</dt><dd><code>tallybird-staging-old</code> and <code>tallybird-demo</code>: zero API requests and zero database connections in the window; last migration 14 March. Each carries a compute charge of about $25.</dd><dt>Trade-off</dt><dd>A paused project cannot be queried until it is restored. Nothing in the repo or in CI references either project’s URL.</dd><dt>Effort</dt><dd>Minutes, an org owner.</dd><dt>Next step</dt><dd>Download a backup of each, then Project → Settings → Pause. Delete after a quarter if nobody asks.</dd></dl></div>
+
+
+<h2>Project</h2>
+<p class="lead">Two pieces of engineering work. Neither has a number yet, and each says what would give it one.</p>
+<div class="card project"><div class="head"><h3>7. Anthropic: smaller model for titles, cache the system prompt</h3><span class="save">not sized</span></div><p class="sum">Meeting titles of six words are written by the largest model, with a 2,100-token prompt sent fresh each time.</p><dl><dt>Evidence</dt><dd><code>lib/llm/client.ts:14</code> sets one model for every call. Your request log shows 41,000 calls in the window; 27,000 are <code>generate_title</code>. The system prompt is identical across calls and is not marked for caching.</dd><dt>Trade-off</dt><dd>A smaller model may write flatter titles. Worth testing on fifty real meetings before switching.</dd><dt>To size it</dt><dd>Cost by model for the window. Create an Admin key (Console → Settings → Admin keys) and I can read it, or export Console → Usage as CSV.</dd></dl></div>
+
+<div class="card project"><div class="head"><h3>8. RunPod: release a pod sooner after each job</h3><span class="save">not sized alone</span></div><p class="sum">A worker holds its GPU for ten minutes after a job that takes four seconds.</p><dl><dt>Evidence</dt><dd><code>workers/transcribe/worker.ts:41</code>: <code>const IDLE_MS = 600_000</code>. Median job time is 4.2 seconds. Held-but-idle time is 88% of all pod-minutes in use.</dd><dt>Trade-off</dt><dd>The next job on a released pod pays a model load of about 9 seconds. A hold of 60 seconds keeps back-to-back jobs warm.</dd><dt>To size it</dt><dd>With a fixed floor this saves nothing by itself; it lowers the concurrency you need. Re-run the concurrency query after the change and it sets the floor for #1.</dd></dl></div>
+
+
+<h2>Kept on purpose</h2>
+<p class="lead">One charge that looks like waste and is not: $100 a month stays.</p>
+<div class="card "><div class="head"><h3>Vercel: custom preview domain</h3><span class="save">$100 / month · stays</span></div><dl><dt>Looks like</dt><dd>A vanity domain for preview links, and more than a third of the Vercel bill.</dd><dt>Depends on it</dt><dd>The auth redirect allowlist in <code>lib/auth/redirects.ts:9</code> trusts <code>*.preview.tallybird.dev</code> as team-only. The free preview pattern can be claimed by anyone with a Vercel account.</dd><dt>To cut safely</dt><dd>Change the allowlist to exact preview URLs first. Until then this is a security control, not a cosmetic one.</dd></dl></div>
+
+
+<h2>Method</h2>
+<p class="lead">What was run, so the audit can be repeated. Read-only throughout; nothing was changed.</p>
+<ul class="m">
+  <li><code>vercel usage</code> and the team member list, current and previous cycle</li>
+  <li>RunPod billing and pod list through the API with a read-only key</li>
+  <li>SQL on the <code>jobs</code> table for per-minute concurrency and job duration, 30 days</li>
+  <li>PostHog billing page and an events query grouped by library</li>
+  <li>Sentry stats API by category; <code>supabase projects list</code> and per-project usage</li>
+  <li>Loops: October invoice and an audience export supplied by the team</li>
+  <li>Tried and failed: the Anthropic key in <code>.env.local</code> (cannot read usage), Clerk billing (no endpoint)</li>
+  <li>Prices taken from the invoices above, or from each vendor’s pricing page on 18 November 2026</li>
+</ul>
+
+</div></body></html>

@@ -7,6 +7,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const t = (s) => esc(String(s).replaceAll('{count}', COUNT).replaceAll('{install}', INSTALL));
 const m = (s) => t(s)
   .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+  .replace(/\[([^\]]+)\]\((\/[a-z0-9\/#-]*|https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
   .replace(/~~(.+?)~~/g, `<span class="x">$1${PEN}</span>`);
 const js = (s) => JSON.stringify(String(s)).replace(/</g, '\\u003c');
 
@@ -55,7 +56,7 @@ const index = `${head(t(C.meta.title), t(C.meta.description), PAGE_CSS)}
       <div class="install" id="install-top">
         <code><b>$ </b>${INSTALL}</code><button type="button" data-copy="${INSTALL}">${t(C.hero.copy_button)}</button>
       </div>
-      <div class="under"><span>${m(C.hero.after_install)}</span><a href="#alerts">${t(C.hero.alerts_link)}</a></div>
+      <div class="under"><span>${m(C.hero.after_install)}</span><a href="/example">${t(C.hero.example_link)}</a><a href="#alerts">${t(C.hero.alerts_link)}</a></div>
     </div>
 ${receipt}
   </div>
@@ -125,7 +126,7 @@ ${receipt}
 
 <div class="wrap"><footer>
   <p>${m(C.footer.legal)}</p>
-  <p><a href="${REPO}">${t(C.footer.github)}</a> · <a href="/logos">${t(C.footer.logos)}</a></p>
+  <p><a href="${REPO}">${t(C.footer.github)}</a> · <a href="/example">${t(C.footer.example)}</a> · <a href="/logos">${t(C.footer.logos)}</a></p>
 </footer></div>
 ${logoTemplates}
 <script>

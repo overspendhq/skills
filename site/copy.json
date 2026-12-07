@@ -1,5 +1,5 @@
 {
-  "_how_to_edit": "Every word on the landing page lives in this file. Change the text between the quotes, save, and push: the site rebuilds itself. **double stars** make bold text. ~~double tildes~~ draw the red pen strike (headline only). {count} becomes the number of providers and {install} the install command. Keep the quotes, commas and brackets as they are.",
+  "_how_to_edit": "Every word on the landing page lives in this file. Change the text between the quotes, save, and push: the site rebuilds itself. **double stars** make bold text. ~~double tildes~~ draw the red pen strike (headline only). [words](/page) make a link. {count} becomes the number of providers and {install} the install command. Keep the quotes, commas and brackets as they are.",
 
   "meta": {
     "title": "overspend: find wasted engineering spend",
@@ -21,6 +21,7 @@
     "copy_button": "Copy",
     "copied": "Copied",
     "after_install": "Then ask your agent: **“audit our costs”**",
+    "example_link": "See an example report →",
     "alerts_link": "Get proactive alerts →"
   },
 
@@ -102,7 +103,7 @@
     "steps": [
       { "title": "Install the skill", "code": "{install}", "text": "Or clone the repo and copy skills/overspend into your skills folder." },
       { "title": "Ask for an audit", "code": "audit our costs", "text": "It lists the vendors it found and asks once for what it cannot see." },
-      { "title": "Read the report", "code": "overspend/REPORT.md", "text": "Do now, Decide, Project, Kept on purpose. Ranked by saving." }
+      { "title": "Read the report", "code": "overspend/REPORT.md", "text": "Do now, Decide, Project, Kept on purpose. Ranked by saving. **[See an example](/example)**." }
     ],
     "github_button": "View on GitHub"
   },
@@ -132,6 +133,7 @@
   "footer": {
     "legal": "overspend is MIT licensed. © 2026 Duer Ventures LLC.",
     "github": "GitHub",
+    "example": "Example report",
     "logos": "Logo options"
   }
 }
