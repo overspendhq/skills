@@ -117,6 +117,9 @@ ${receipt}
   <form class="wl" id="wl" novalidate>
     <label for="email">${t(M.email_label)}</label>
     <input id="email" name="email" type="email" autocomplete="email" placeholder="${t(M.email_placeholder)}" required>
+    <label for="want">${t(M.want_label)}</label>
+    <select id="want" name="want">${M.want_options.map((o) => `<option>${t(o)}</option>`).join('')}<option value="other">${t(M.want_other)}</option></select>
+    <input id="want-other" name="want_other" type="text" maxlength="300" placeholder="${t(M.want_other_placeholder)}" aria-label="${t(M.want_other_placeholder)}" hidden>
     <label for="spend">${t(M.spend_label)}</label>
     <select id="spend" name="spend"><option value="">${t(M.spend_blank)}</option>${M.spend_options.map((o) => `<option>${t(o)}</option>`).join('')}</select>
     <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
@@ -144,13 +147,14 @@ ${logoTemplates}
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   rows.forEach(function(r,i){if(still){r.classList.add('on')}else{setTimeout(function(){r.classList.add('on')},1300+i*520)}});
   var f=document.getElementById('wl'),msg=document.getElementById('wl-msg');
+  f.want.addEventListener('change',function(){var o=f.want.value==='other';f.want_other.hidden=!o;if(o)f.want_other.focus()});
   f.addEventListener('submit',function(e){e.preventDefault();
-    var d={email:f.email.value,spend:f.spend.value,company:f.company.value};
+    var d={email:f.email.value,want:f.want.value,want_other:f.want.value==='other'?f.want_other.value:'',spend:f.spend.value,company:f.company.value};
     if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(d.email)){msg.className='msg err';msg.textContent=T.bad;f.email.focus();return}
     var btn=f.querySelector('button');btn.disabled=true;msg.className='msg';msg.textContent=T.saving;
     fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().then(function(j){return{s:r.ok,j:j}})})
-      .then(function(x){if(x.s&&x.j.ok){msg.className='msg ok';msg.textContent=T.ok;f.reset()}else{msg.className='msg err';msg.textContent=(x.j&&x.j.error)||T.fail}})
+      .then(function(x){if(x.s&&x.j.ok){msg.className='msg ok';msg.textContent=T.ok;f.reset();f.want_other.hidden=true}else{msg.className='msg err';msg.textContent=(x.j&&x.j.error)||T.fail}})
       .catch(function(){msg.className='msg err';msg.textContent=T.fail})
       .then(function(){btn.disabled=false});
   });

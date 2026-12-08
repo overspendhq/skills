@@ -127,6 +127,7 @@ form.wl input,form.wl select{width:100%;font:500 17px var(--body);padding:13px 1
 form.wl input:focus,form.wl select:focus,.btn:focus-visible,.install button:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 form.wl .btn{width:100%;justify-content:center;font-size:17px;padding:.85em}
 form.wl .hp{position:absolute;left:-9999px}
+form.wl input[hidden]{display:none}
 form.wl .msg{min-height:1.4em;margin:12px 0 0;font-size:15px}form.wl .msg.ok{color:var(--keep)}form.wl .msg.err{color:var(--pen)}
 form.wl small{display:block;margin-top:10px;color:var(--muted);font-size:13.5px}
 footer{border-top:1px solid var(--line);padding:34px 0 60px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
@@ -287,12 +288,15 @@ tracesSampleRate: <mark>1.0</mark>
   <form class="wl" id="wl" novalidate>
     <label for="email">Work email</label>
     <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+    <label for="want">What would help most?</label>
+    <select id="want" name="want"><option>Proactive alerts</option><option>A custom playbook for our stack</option><option value="other">Other</option></select>
+    <input id="want-other" name="want_other" type="text" maxlength="300" placeholder="Tell us what you need" aria-label="Tell us what you need" hidden>
     <label for="spend">Monthly engineering spend</label>
     <select id="spend" name="spend"><option value="">Prefer not to say</option><option>Under $5k</option><option>$5k to $20k</option><option>$20k to $100k</option><option>Over $100k</option></select>
     <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
     <button class="btn" type="submit">Join the waitlist</button>
     <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
-    <small>One email when alerts open. Nothing else.</small>
+    <small>We’ll email you about what you picked. Nothing else.</small>
   </form>
 </div></section>
 
@@ -314,13 +318,14 @@ tracesSampleRate: <mark>1.0</mark>
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   rows.forEach(function(r,i){if(still){r.classList.add('on')}else{setTimeout(function(){r.classList.add('on')},1300+i*520)}});
   var f=document.getElementById('wl'),msg=document.getElementById('wl-msg');
+  f.want.addEventListener('change',function(){var o=f.want.value==='other';f.want_other.hidden=!o;if(o)f.want_other.focus()});
   f.addEventListener('submit',function(e){e.preventDefault();
-    var d={email:f.email.value,spend:f.spend.value,company:f.company.value};
+    var d={email:f.email.value,want:f.want.value,want_other:f.want.value==='other'?f.want_other.value:'',spend:f.spend.value,company:f.company.value};
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){msg.className='msg err';msg.textContent=T.bad;f.email.focus();return}
     var btn=f.querySelector('button');btn.disabled=true;msg.className='msg';msg.textContent=T.saving;
     fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().then(function(j){return{s:r.ok,j:j}})})
-      .then(function(x){if(x.s&&x.j.ok){msg.className='msg ok';msg.textContent=T.ok;f.reset()}else{msg.className='msg err';msg.textContent=(x.j&&x.j.error)||T.fail}})
+      .then(function(x){if(x.s&&x.j.ok){msg.className='msg ok';msg.textContent=T.ok;f.reset();f.want_other.hidden=true}else{msg.className='msg err';msg.textContent=(x.j&&x.j.error)||T.fail}})
       .catch(function(){msg.className='msg err';msg.textContent=T.fail})
       .then(function(){btn.disabled=false});
   });

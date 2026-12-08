@@ -209,6 +209,7 @@ form.wl input,form.wl select{width:100%;font:500 17px var(--body);padding:13px 1
 form.wl input:focus,form.wl select:focus,.btn:focus-visible,.install button:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 form.wl .btn{width:100%;justify-content:center;font-size:17px;padding:.85em}
 form.wl .hp{position:absolute;left:-9999px}
+form.wl input[hidden]{display:none}
 form.wl .msg{min-height:1.4em;margin:12px 0 0;font-size:15px}form.wl .msg.ok{color:var(--keep)}form.wl .msg.err{color:var(--pen)}
 form.wl small{display:block;margin-top:10px;color:var(--muted);font-size:13.5px}
 footer{border-top:1px solid var(--line);padding:34px 0 60px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}

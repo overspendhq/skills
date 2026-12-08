@@ -12,6 +12,8 @@ export default async function handler(req, res) {
   const body = typeof req.body === 'object' && req.body ? req.body : {};
   const email = String(body.email || '').trim().toLowerCase();
   const spend = String(body.spend || '').slice(0, 40);
+  const want = String(body.want || '').slice(0, 60);
+  const wantOther = want === 'other' ? String(body.want_other || '').trim().slice(0, 300) : '';
 
   // Honeypot: real people leave this empty. Answer ok so bots learn nothing.
   if (body.company) return res.status(200).json({ ok: true });
@@ -25,7 +27,7 @@ export default async function handler(req, res) {
   try {
     await put(
       `waitlist/${id}.json`,
-      JSON.stringify({ email, spend, at: new Date().toISOString() }),
+      JSON.stringify({ email, want, want_other: wantOther, spend, at: new Date().toISOString() }),
       {
         access: 'private',
         contentType: 'application/json',
