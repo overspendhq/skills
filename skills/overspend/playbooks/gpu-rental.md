@@ -57,7 +57,7 @@ first with price last is common and expensive).
 - Trade-off: interrupted jobs need to resume or retry.
 
 ### Supporting machines
-The orchestrator, bake agents and build boxes around the fleet, often on a
+The orchestrator, batch workers and build boxes around the fleet, often on a
 different vendor and oversized. Audit them under that vendor's playbook.
 
 ### Visibility
