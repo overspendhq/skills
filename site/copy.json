@@ -109,13 +109,13 @@
   },
 
   "alerts": {
-    "kicker": "In development",
-    "headline": "Get warned before the bill arrives.",
-    "sub": "An audit finds what already went wrong. Alerts watch your usage and tell you the day something starts costing more than it should. Join the list for early access.",
+    "kicker": "What’s next",
+    "headline": "Need more than a one-off audit?",
+    "sub": "Two things are coming next. Join the list and tell us which one you want.",
     "points": [
-      { "title": "Spend spikes.", "text": "A loop calling an LLM API all night, a job that never scales back down." },
-      { "title": "Tier and overage warnings.", "text": "A plan about to tip into the next tier, a quota at 80% mid-month." },
-      { "title": "Missing ceilings.", "text": "A vendor with no spend limit set, flagged before it matters." }
+      { "title": "Proactive alerts.", "text": "We watch your usage and warn you the day something starts costing more than it should: a spend spike, a plan about to tip into the next tier, a vendor with no spend limit." },
+      { "title": "Custom playbooks.", "text": "We write and run a playbook for your stack, including the vendors and internal systems the open skill does not cover." },
+      { "title": "Something else.", "text": "Pick Other in the form and tell us what would help." }
     ],
     "email_label": "Work email",
     "email_placeholder": "you@company.com",

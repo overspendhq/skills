@@ -53,13 +53,13 @@ Works in Claude Code and any agent that reads skills. You need the repo checked 
 2. **Ask for an audit:** `audit our costs`. It lists the vendors it found and asks once for what it cannot see.
 3. **Read the report:** `overspend/REPORT.md`. Do now, Decide, Project, Kept on purpose. Ranked by saving. See an example.
 
-## Get warned before the bill arrives. (in development)
+## Need more than a one-off audit? (what’s next)
 
-An audit finds what already went wrong. Alerts watch your usage and tell you the day something starts costing more than it should. Join the list for early access.
+Two things are coming next. Join the list and tell us which one you want.
 
-- **Spend spikes.** A loop calling an LLM API all night, a job that never scales back down.
-- **Tier and overage warnings.** A plan about to tip into the next tier, a quota at 80% mid-month.
-- **Missing ceilings.** A vendor with no spend limit set, flagged before it matters.
+- **Proactive alerts.** We watch your usage and warn you the day something starts costing more than it should: a spend spike, a plan about to tip into the next tier, a vendor with no spend limit.
+- **Custom playbooks.** We write and run a playbook for your stack, including the vendors and internal systems the open skill does not cover.
+- **Something else.** Pick Other in the form and tell us what would help.
 
 Waitlist: https://www.overspend.dev/#alerts
 
